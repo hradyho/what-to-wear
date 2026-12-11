@@ -12,7 +12,7 @@ Polling URL box must contain exactly two URLs. The first selects one
 provider in the user's settings; the second fetches the language file:
 
   Open-Meteo or WeatherAPI.com, selected by weather_source
-  https://cdn.jsdelivr.net/gh/nikokoren/what-to-wear@main/lang/##{{ language | default: 'en' }}.json
+  https://cdn.jsdelivr.net/gh/hradyho/what-to-wear@main/lang/##{{ language | default: 'en' }}.json
 
 This file reads the weather from either shape:
   one URL   -> current / hourly at the root
@@ -94,8 +94,8 @@ in snow.
 
 
 {%- comment %} ============ SPRITE BASES ============ {%- endcomment %}
-{%- assign sprite_base_url  = 'https://raw.githubusercontent.com/nikokoren/what-to-wear/refs/heads/main/sprites/' -%}
-{%- assign error_sprite_url = 'https://raw.githubusercontent.com/nikokoren/what-to-wear/refs/heads/main/404.png' -%}
+{%- assign sprite_base_url  = 'https://raw.githubusercontent.com/hradyho/what-to-wear/refs/heads/main/sprites/' -%}
+{%- assign error_sprite_url = 'https://raw.githubusercontent.com/hradyho/what-to-wear/refs/heads/main/404.png' -%}
 
 
 {%- comment %} ============ SETTINGS ============ {%- endcomment %}

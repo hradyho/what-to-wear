@@ -2,7 +2,7 @@
 #
 # Two URLs, exactly. The first is a Liquid conditional that selects one
 # weather provider; line order is load-bearing: weather is IDX_0 and
-# phrasing is IDX_1.
+# phrasing is IDX_1. The endif must not trim the newline separating them.
 #
 # Do NOT add the second line until the transitional markup has been
 # published and given time to reach installed devices. See
@@ -14,5 +14,5 @@
 # hours, which is fine for copy that changes rarely; use a tag if you ever
 # need a faster or pinned rollout.
 
-{%- if weather_source == 'weatherapi' -%}https://api.weatherapi.com/v1/forecast.json?key={{ weatherapi_key }}&q={{ lat_lon | split: ',' | first | strip | default: latitude }},{{ lat_lon | split: ',' | last | strip | default: longitude }}&days=1&aqi=no&alerts=no{%- else -%}https://api.open-meteo.com/v1/forecast?latitude={{ lat_lon | split: ',' | first | strip | default: latitude }}&longitude={{ lat_lon | split: ',' | last | strip | default: longitude }}&hourly=temperature_2m,precipitation_probability,apparent_temperature,weather_code&current=temperature_2m,apparent_temperature,weather_code&forecast_days=1&timezone=auto{%- endif -%}
-https://cdn.jsdelivr.net/gh/nikokoren/what-to-wear@main/lang/##{{ language | default: 'en' }}.json
+{%- if weather_source == 'weatherapi' -%}https://api.weatherapi.com/v1/forecast.json?key={{ weatherapi_key }}&q={{ lat_lon | split: ',' | first | strip | default: latitude }},{{ lat_lon | split: ',' | last | strip | default: longitude }}&days=1&aqi=no&alerts=no{%- else -%}https://api.open-meteo.com/v1/forecast?latitude={{ lat_lon | split: ',' | first | strip | default: latitude }}&longitude={{ lat_lon | split: ',' | last | strip | default: longitude }}&hourly=temperature_2m,precipitation_probability,apparent_temperature,weather_code&current=temperature_2m,apparent_temperature,weather_code&forecast_days=1&timezone=auto{%- endif %}
+https://cdn.jsdelivr.net/gh/hradyho/what-to-wear@main/lang/##{{ language | default: 'en' }}.json

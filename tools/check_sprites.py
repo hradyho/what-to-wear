@@ -179,7 +179,7 @@ def main():
 
     if args.remote and not missing:
         import urllib.request
-        base = ("https://raw.githubusercontent.com/nikokoren/"
+        base = ("https://raw.githubusercontent.com/hradyho/"
                 "what-to-wear/refs/heads/main/")  # + sprites/<slug>.png
         for name in sorted(seen):
             req = urllib.request.Request(base + name, method="HEAD")

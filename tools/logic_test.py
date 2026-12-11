@@ -121,7 +121,7 @@ def polling_fields():
                  if "https://api.open-meteo.com/" in line), "")
     if line:
         start = line.index("https://api.open-meteo.com/")
-        end = line.rfind("{%- endif -%}")
+        end = line.rfind("{%- endif")
         url = line[start:end]
         # Liquid in the query string is fine for parse_qs; only the
         # field lists matter here.
@@ -170,6 +170,20 @@ def main():
         )
         if "q=48.2,16.4" not in rendered_legacy_location:
             failures.append("WeatherAPI URL does not fall back to legacy coordinates")
+
+    polling_template = "\n".join(
+        line for line in polling.splitlines() if line and not line.startswith("#")
+    )
+    for source, host in (("open_meteo", "api.open-meteo.com"),
+                         ("weatherapi", "api.weatherapi.com")):
+        rendered = env.from_string(polling_template).render(
+            weather_source=source, weatherapi_key="test-key",
+            lat_lon="48.2,16.4", language="cs",
+        )
+        urls = rendered.splitlines()
+        if (len(urls) != 2 or urlsplit(urls[0]).netloc != host
+                or urlsplit(urls[1]).netloc != "cdn.jsdelivr.net"):
+            failures.append(f"{source}: polling template must render two separate URLs")
 
     hourly_req, current_req = polling_fields()
     used_hourly = set(re.findall(r"\bh\.([a-z_0-9]+)", SHARED)) - {"time"}

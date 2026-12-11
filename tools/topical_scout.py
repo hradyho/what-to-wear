@@ -21,7 +21,7 @@ import re
 import sys
 import urllib.request
 
-UA = "what-to-wear-topical-scout/1.0 (https://github.com/nikokoren/what-to-wear)"
+UA = "what-to-wear-topical-scout/1.0 (https://github.com/hradyho/what-to-wear)"
 WIKI = "https://en.wikipedia.org/w/index.php?title=Portal:Current_events/{d:%Y}_{d:%B}_{d.day}&action=raw"
 WIKI_SECTIONS = ("Arts and culture", "Sports", "Science and technology", "Business and economy")
 

@@ -15,7 +15,7 @@
 // Recording can never break a poll: it is synchronous, wrapped, and
 // skipped entirely when the STATS binding is missing.
 
-const UPSTREAM = 'https://cdn.jsdelivr.net/gh/nikokoren/what-to-wear@';
+const UPSTREAM = 'https://cdn.jsdelivr.net/gh/hradyho/what-to-wear@';
 const LANG_PATH = /^\/lang\/([a-z]{2,3}(?:-[a-z]{2})?)\.json$/i;
 
 // Mirrors the markup (src/shared.liquid, SETTINGS): an empty field falls

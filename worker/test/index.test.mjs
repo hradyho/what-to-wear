@@ -47,7 +47,7 @@ test('a poll records language, forecast and sarcasm, and nothing else', async ()
 test('the texts file is passed through from the pinned jsDelivr ref', async () => {
   const calls = stubUpstream(200, '{"meta":{"code":"de"}}');
   const res = await poll('/lang/de.json?f=yes&s=10', { STATS: fakeStats(), LANG_REF: 'abc1234' });
-  assert.equal(calls[0], 'https://cdn.jsdelivr.net/gh/nikokoren/what-to-wear@abc1234/lang/de.json');
+  assert.equal(calls[0], 'https://cdn.jsdelivr.net/gh/hradyho/what-to-wear@abc1234/lang/de.json');
   assert.equal(await res.text(), '{"meta":{"code":"de"}}');
   assert.match(res.headers.get('content-type'), /application\/json/);
 });
