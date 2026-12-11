@@ -287,6 +287,27 @@ def main():
 
     print(f"all languages: {smoke} renders checked ({', '.join(sorted(LANGS))})")
 
+    # Czech is intended to expose every phrase available in either reference
+    # language, rather than silently shipping a shorter set of variants.
+    if "cs" in LANGS and all(code in LANGS for code in ("en", "de")):
+        for section_name in (
+            key for key in LANGS["en"]
+            if key.startswith(("temp_", "precip_"))
+        ):
+            keys = set(LANGS["en"][section_name]) | set(LANGS["de"][section_name])
+            for key in keys:
+                expected = max(
+                    len(LANGS[code][section_name].get(key, []))
+                    for code in ("en", "de")
+                )
+                actual = len(LANGS["cs"][section_name].get(key, []))
+                if actual != expected:
+                    failures.append(
+                        f"PHRASE COUNT cs/{section_name}.{key}: "
+                        f"{actual}, expected {expected} (English/German)"
+                    )
+        print("Czech phrase coverage: matches the larger English/German set")
+
     # ---- degraded states ----
     cfg = settings()
     data = SCENARIOS["warming_out_of_jacket"]
@@ -321,7 +342,7 @@ def main():
     # message: a real outage, where waiting is the right advice, and an
     # unset location, where waiting can never help.
     for tmpl in ("shared.liquid", "shared.transitional.liquid"):
-        for lang in ("en", "de"):
+        for lang in LANGS:
             # The full view shows the message rather than the headline,
             # because the message is the part that says what to do.
             for label, extra, key in (
@@ -362,7 +383,7 @@ def main():
     if extract_tip(html) not in (None, ""):
         failures.append("show_future_suggestions=No should suppress the tip")
 
-    print("degraded states: error causes, both markups, both languages")
+    print("degraded states: error causes, both markups, all languages")
 
     if failures:
         print(f"\n{len(failures)} FAILURE(S):\n")

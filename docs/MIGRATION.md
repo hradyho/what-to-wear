@@ -17,7 +17,7 @@ the part you added. With one URL, the weather sits at the root: `current`,
 
 So if the polling URL change reaches a device before the markup change, the
 old markup looks for `current`, finds nothing, and every installed user gets
-the 404 sprite and an error message. That is the failure mode this sequence
+the 404 sprite and an error message. That is The failure mode this sequence
 exists to prevent.
 
 `src/shared.transitional.liquid` reads **both** shapes. Publishing it first
@@ -39,7 +39,7 @@ which nothing is sending yet.
 Verify in the editor with Force Refresh, then wait for the update to
 propagate to installed users. Give it a day.
 
-> The transitional file is 94 KB against TRMNL's 100 KB ceiling, because it
+> The transitional file is 99,968 bytes against TRMNL's 100,000-byte ceiling, because it
 > carries the embedded phrasing *and* the new code path. It is generated —
 > `python3 tools/build_transitional.py` — and CI fails if it is stale.
 
@@ -47,6 +47,11 @@ propagate to installed users. Give it a day.
 
 Set the Polling URL box to the two lines in `config/polling_urls.txt`.
 Weather first, texts second.
+
+The first line selects exactly one weather provider. Open-Meteo is the
+default; WeatherAPI.com requires a personal API key in the plugin settings.
+Selecting a source does not add another polling request, so the weather
+payload remains `IDX_0`.
 
 Devices now receive `IDX_0` and `IDX_1`. The transitional markup notices
 `IDX_0`, switches to it, and starts reading phrasing from `IDX_1` instead of
@@ -61,7 +66,7 @@ sprite and the bottom bar still render.
 ## Step 3 — publish the slim markup
 
 Paste `src/shared.liquid`. This is step 1's markup with the embedded copies
-deleted: 33 KB instead of 100 KB.
+deleted: 58 KB instead of 100 KB.
 
 From here, changing phrasing means editing a JSON file, and the markup is
 only touched when the logic changes.

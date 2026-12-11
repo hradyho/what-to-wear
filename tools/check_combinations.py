@@ -69,20 +69,37 @@ STOPWORDS = {
         "wohl", "ja", "dann", "denn", "sich", "man", "was", "wenn", "wie",
         "so", "nur", "mehr", "sie", "er", "im", "am", "zum", "zur", "dabei",
     },
+    "cs": {
+        "ale", "ani", "asi", "až", "bez", "bude", "budou", "byl", "byla",
+        "co", "další", "dnes", "do", "dole", "dosud", "když", "k", "kam",
+        "jen", "je", "jsi", "jsem", "jste", "jako", "její", "jeho", "který",
+        "má", "máš", "může", "můžeš", "na", "nad", "ne", "nebo", "než",
+        "nic", "ní", "nyní", "od", "pak", "po", "pod", "pro", "proto",
+        "před", "se", "si", "svůj", "svá", "své", "tak", "také", "tam",
+        "ten", "tento", "teď", "to", "tohle", "tvoje", "tvůj", "ty",
+        "u", "už", "v", "ve", "víc", "všechno", "z", "za", "ze",
+    },
 }
 
 # The clumsiest join in practice: both halves tacking on an "as well".
 ALSO = {
     "en": re.compile(r"\b(too|also|as well|plus|either)\b", re.I),
     "de": re.compile(r"\b(auch|außerdem|ebenfalls|dazu|zudem)\b", re.I),
+    "cs": re.compile(r"\b(také|navíc|i k tomu|k tomu|rovněž)\b", re.I),
 }
 
 IMPERATIVE = {
     "en": re.compile(r"\b(take|bring|pack|put|grab|carry|keep|wear|slip|add|drink)\b", re.I),
     "de": re.compile(r"\b(nimm|pack|bring|schnapp|trag|behalt|zieh|trink|hol|leg)\b", re.I),
+    "cs": re.compile(
+        r"\b(vezmi|přibal|nech|vyraz|vyber|obleč|sundej|odlož|popadni|"
+        r"vrať|naplň|doplň|pij|zpomal|zvol|drž|svaž|přestaň|ber|"
+        r"schovej|plánuj|přidej|přemýšlej|počkej|najdi|vezměte)\b",
+        re.I,
+    ),
 }
 
-WORD = re.compile(r"[A-Za-zÄÖÜäöüß']+")
+WORD = re.compile(r"[A-Za-zÄÖÜäöüßÁČĎÉĚÍŇÓŘŠŤÚŮÝŽáčďéěíňóřšťúůýž']+")
 
 
 def content_words(text, code):

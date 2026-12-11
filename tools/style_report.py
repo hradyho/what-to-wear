@@ -28,10 +28,12 @@ C_KEYS = ["c_scarf", "c_coat", "c_jacket", "c_hoodie", "c_sweatshirt"]
 BANNED_OPENERS = {
     "en": ["It gets", "It turns", "You will"],
     "de": ["Es wird {WHEN}", "Im Tagesverlauf"],
+    "cs": [],
 }
 BANNED_PHRASES = {
     "en": [],
     "de": ["Im Tagesverlauf", "ist nicht in Sicht", "Eine Wetteränderung"],
+    "cs": [],
 }
 
 # German modal particles: the native device for dry understatement, and
@@ -44,6 +46,14 @@ EXPANDED = re.compile(r"\b(will not|does not|do not|is not|are not|cannot|you wi
 FUTURE_DE = re.compile(r"\b(wirst|wird|werden)\b")
 READER_EN = re.compile(r"\b(you|your|you're|you'll)\b", re.IGNORECASE)
 READER_DE = re.compile(r"\b(du|dein|deine|deinen|deiner|dir|dich|hast|bist)\b", re.IGNORECASE)
+READER_CS = re.compile(
+    r"\b(ty|tvoje?|tvůj|tvá|tobě|tebe|ti|tě|si|jsi|máš|budeš|"
+    r"vyrazíš|vezmeš|oblékneš|sundáš|necháš|zapomeneš|vezmi|"
+    r"přibal|nech|vyraz|vyber|obleč|sundej|odlož|popadni|vrať|"
+    r"naplň|doplň|pij|zpomal|zvol|drž|svaž|přestaň|ber|"
+    r"schovej|plánuj|přidej|přemýšlej|počkej)\b",
+    re.IGNORECASE,
+)
 
 
 # The tics that made the October 2026 corpus read as generated (see
@@ -134,10 +144,14 @@ def strip_tokens(text):
 
 def report(code, doc, flags):
     print(f"\n{'=' * 64}\n{code.upper()}  ({doc.get('meta', {}).get('name', '?')})\n{'=' * 64}")
-    reader_re = READER_DE if code == "de" else READER_EN
+    reader_re = {
+        "de": READER_DE,
+        "cs": READER_CS,
+    }.get(code, READER_EN)
 
+    metric = "particles" if code == "de" else "contract" if code == "en" else "n/a"
     print(f"{'lvl':>4} {'lines':>6} {'w/line':>7} {'reader':>8} {'banned':>7} ", end="")
-    print(f"{'particles':>10}" if code == "de" else f"{'contract':>10}")
+    print(f"{metric:>10}")
 
     prev_reader = None
     for level in LEVELS:
@@ -154,10 +168,13 @@ def report(code, doc, flags):
         )
         if code == "de":
             extra = sum(1 for t in texts if PARTICLES.search(t)) / len(texts)
-        else:
+        elif code == "en":
             extra = sum(1 for t in texts if CONTRACTION.search(t)) / len(texts)
+        else:
+            extra = None
 
-        print(f"{level:>4} {len(texts):6} {wpl:7.1f} {100*reader:7.0f}% {banned:7} {100*extra:9.0f}%")
+        extra_text = f"{100*extra:9.0f}%" if extra is not None else f"{'-':>10}"
+        print(f"{level:>4} {len(texts):6} {wpl:7.1f} {100*reader:7.0f}% {banned:7} {extra_text}")
 
         if banned:
             flags.append(f"{code}/{level}: {banned} line(s) use a banned opener or phrase")

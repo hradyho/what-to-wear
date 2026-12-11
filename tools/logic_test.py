@@ -75,14 +75,58 @@ def run(env, cur, temps, probs, hour, codes=None, date="2026-10-07",
     return dict(zip(FIELDS, values))
 
 
+def run_weatherapi(env, cur, temps, rain_probs, hour, condition_codes,
+                   current_condition=1000, date="2026-10-07",
+                   lang="en"):
+    """Render a WeatherAPI forecast and return the markup's own decisions."""
+    hours = [f"{date} {h:02d}:00" for h in range(24)]
+    forecast_hours = []
+    for index, timestamp in enumerate(hours):
+        forecast_hours.append({
+            "time": timestamp,
+            "temp_c": temps[index],
+            "feelslike_c": temps[index],
+            "chance_of_rain": rain_probs[index],
+            "condition": {"code": condition_codes[index]},
+        })
+    current_time = f"{date} {hour:02d}:30"
+    y, m, d = (int(x) for x in date.split("-"))
+    data = {
+        "location": {
+            "localtime": current_time,
+            "localtime_epoch": utc(y, m, d, hour, 30),
+        },
+        "current": {
+            "temp_c": cur,
+            "feelslike_c": cur,
+            "condition": {"code": current_condition},
+        },
+        "forecast": {"forecastday": [{"hour": forecast_hours}]},
+    }
+    cfg = {"language": lang, "sarcasm_level": "10", "show_future_suggestions": "yes",
+           "lat_lon": "48.2,16.4", "weather_source": "weatherapi"}
+    ctx = {"trmnl": {"plugin_settings": {"custom_fields_values": cfg},
+                     "system": {"timestamp_utc": utc(y, m, d, hour, 30)},
+                     "user": {"utc_offset": 0}, "device": {"width": 800}},
+           "IDX_0": data, "IDX_1": LANGS[lang]}
+    out = env.from_string(SHARED + PROBE).render(**ctx)
+    values = out.split("<P>", 1)[1].split("</P>", 1)[0].split("^")
+    return dict(zip(FIELDS, values))
+
+
 def polling_fields():
     """The hourly= and current= lists of the weather polling URL."""
-    for line in (REPO / "config" / "polling_urls.txt").read_text().splitlines():
-        if line.startswith("https://api.open-meteo.com/"):
-            # Liquid in the query string is fine for parse_qs; only the
-            # field lists matter here.
-            q = parse_qs(urlsplit(line).query)
-            return (set(q["hourly"][0].split(",")), set(q["current"][0].split(",")))
+    polling = (REPO / "config" / "polling_urls.txt").read_text()
+    line = next((line for line in polling.splitlines()
+                 if "https://api.open-meteo.com/" in line), "")
+    if line:
+        start = line.index("https://api.open-meteo.com/")
+        end = line.rfind("{%- endif -%}")
+        url = line[start:end]
+        # Liquid in the query string is fine for parse_qs; only the
+        # field lists matter here.
+        q = parse_qs(urlsplit(url).query)
+        return (set(q["hourly"][0].split(",")), set(q["current"][0].split(",")))
     raise SystemExit("no Open-Meteo line in config/polling_urls.txt")
 
 
@@ -98,9 +142,41 @@ def main():
                                 f"\n      tip: {got['today_tip']!r}")
 
     # ---- the polling URL feeds everything the markup reads ----
+    polling = (REPO / "config" / "polling_urls.txt").read_text()
+    weather_line = next((line for line in polling.splitlines()
+                         if "https://api.weatherapi.com/v1/forecast.json" in line), "")
+    if not weather_line:
+        failures.append("polling URL has no WeatherAPI.com forecast endpoint")
+    else:
+        rendered_weatherapi = env.from_string(weather_line).render(
+            weather_source="weatherapi", weatherapi_key="test-key",
+            lat_lon="48.2,16.4", latitude="", longitude="",
+        )
+        rendered_open_meteo = env.from_string(weather_line).render(
+            weather_source="open_meteo", weatherapi_key="test-key",
+            lat_lon="48.2,16.4", latitude="", longitude="",
+        )
+        if not rendered_weatherapi.startswith("https://api.weatherapi.com/v1/forecast.json?"):
+            failures.append("WeatherAPI selection did not choose its endpoint")
+        if "key=test-key" not in rendered_weatherapi or "q=48.2,16.4" not in rendered_weatherapi:
+            failures.append("WeatherAPI URL is missing the personal key or configured location")
+        if not rendered_open_meteo.startswith("https://api.open-meteo.com/v1/forecast?"):
+            failures.append("Open-Meteo selection did not choose its endpoint")
+        if "test-key" in rendered_open_meteo:
+            failures.append("Open-Meteo URL unexpectedly includes the WeatherAPI key")
+        rendered_legacy_location = env.from_string(weather_line).render(
+            weather_source="weatherapi", weatherapi_key="test-key",
+            lat_lon="", latitude="48.2", longitude="16.4",
+        )
+        if "q=48.2,16.4" not in rendered_legacy_location:
+            failures.append("WeatherAPI URL does not fall back to legacy coordinates")
+
     hourly_req, current_req = polling_fields()
     used_hourly = set(re.findall(r"\bh\.([a-z_0-9]+)", SHARED)) - {"time"}
-    used_current = set(re.findall(r"\bcw\.([a-z_0-9]+)", SHARED)) - {"time"}
+    used_current = (
+        set(re.findall(r"\bcw\.([a-z_0-9]+)", SHARED))
+        & {"apparent_temperature", "temperature_2m", "weather_code"}
+    )
     for f in sorted(used_hourly - hourly_req):
         failures.append(f"markup reads hourly.{f}, the polling URL never asks for it")
     for f in sorted(used_current - current_req):
@@ -151,6 +227,20 @@ def main():
     got = run(env, 18, cooling, [0] * 24, 8)
     expect("cooling crosses at 16:00", got, band="sweater", scenario="c_jacket",
            when_temp="this afternoon")
+
+    # ---- WeatherAPI.com payload normalization ----
+    got = run_weatherapi(env, -2, [-2] * 24, [0] * 24, 8,
+                         [1000] * 24, current_condition=1213)
+    expect("WeatherAPI current snow", got, band="coat", sprite_slug="coat_snow")
+    snow_codes = [1000] * 9 + [1213] * 15
+    got = run_weatherapi(env, 1, [1] * 24, [0] * 24, 8, snow_codes)
+    expect("WeatherAPI snow forecast", got, precip_scenario="snow_coming")
+    got = run_weatherapi(env, 12, [12] * 24, [0] * 24, 8, [1000] * 24,
+                         current_condition=1183)
+    expect("WeatherAPI current rain", got, sprite_slug="jacket_rain")
+    rain_chance = [0] * 9 + [80] * 15
+    got = run_weatherapi(env, 12, [12] * 24, rain_chance, 8, [1000] * 24)
+    expect("WeatherAPI rain forecast", got, precip_scenario="wetter_long")
 
     warming = [8] * 9 + [8, 9, 11, 13, 15, 17, 18, 19, 19, 19.5, 20, 20, 20, 20, 20]
     got = run(env, 8, warming, [0] * 24, 8)

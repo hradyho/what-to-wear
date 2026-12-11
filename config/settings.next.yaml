@@ -41,6 +41,21 @@ What to Wear spricht jetzt Deutsch. Deutsche Hinweise für zukünftige Outfits w
   description: Search for a city or postal code, or provide a comma-separated lat/long.
   description-de: "Suche nach Stadt oder Postleitzahl, oder gib Breiten- und Längengrad durch Komma getrennt ein."
   # Deliberately NOT optional: see the note in config/settings.yaml.
+- keyname: weather_source
+  field_type: select
+  name: Weather data source
+  description: Open-Meteo is free and needs no API key. WeatherAPI.com requires your own API key.
+  default: "open_meteo"
+  options:
+  - Open-Meteo: "open_meteo"
+  - WeatherAPI.com: "weatherapi"
+  description-de: "Wetterdatenquelle. Open-Meteo ist kostenlos und benötigt keinen API-Schlüssel. WeatherAPI.com benötigt deinen eigenen API-Schlüssel."
+- keyname: weatherapi_key
+  field_type: string
+  name: WeatherAPI.com API key
+  description: Required only when WeatherAPI.com is selected. Your key is sent to WeatherAPI.com in the polling request.
+  optional: true
+  description-de: "Nur erforderlich, wenn WeatherAPI.com ausgewählt ist. Dein Schlüssel wird mit der Datenabfrage an WeatherAPI.com gesendet."
 - keyname: location_label
   field_type: string
   name: Location name
@@ -69,6 +84,7 @@ What to Wear spricht jetzt Deutsch. Deutsche Hinweise für zukünftige Outfits w
   options:
   - English: "en"
   - German: "de"
+  - Czech: "cs"
   description-de: "In welcher Sprache sollen die Kleidungsvorschläge angezeigt werden?"
 - keyname: sarcasm_level
   field_type: select

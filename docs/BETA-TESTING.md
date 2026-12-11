@@ -17,24 +17,30 @@ B is the one that carries risk for other people. A is the one you look at.
 ## Pinning
 
 `lang/*.json` is fetched by TRMNL at poll time, so the device reads
-whatever the polling URL points at. Three refs work on jsDelivr:
+whatever the polling URL points at. For a test of unmerged changes, first
+commit and push them to your GitHub fork; uncommitted local files are not
+available to TRMNL. Then pin the texts URL to that commit on jsDelivr:
 
 ```
-@main                                          the published build
-@claude/extract-text-language-files-nu5eko     a branch, slashes and all
-@4cab409                                       a commit, short or full SHA
+@main                                          moving published build
+@<SHA>                                         immutable commit in your fork
 ```
 
 **Pin a beta to a commit SHA, never to a branch.** A branch moves under
 you the moment anyone pushes, and jsDelivr caches it for up to 12 hours, so
-a branch-pinned beta is both unstable and stale. A SHA is neither.
+a branch-pinned beta can be stale. A SHA keeps the test tied to the exact
+files you pushed.
 
-`@main` returns 404 for `lang/` until the branch merges. That is the
-safety property that makes all of this non-destructive: no device on the
-published recipe can see any of this work, whatever you do to your fork.
+The checked-in polling URL points to `nikokoren/what-to-wear`. That is
+right for the published recipe, but it will not serve a new language or
+other unmerged files from your fork. For a beta, replace that owner/repo
+with your GitHub fork and the pushed commit SHA. In this checkout the
+GitHub remote is `hradyho/what-to-wear`.
 
-Sprites are served from `refs/heads/main/` and are unchanged by this
-branch, so a fork uses the same artwork the live recipe does.
+The markup loads sprites from the original repo, so unchanged artwork
+continues to work in a fork. If you are testing changed sprites, change
+`sprite_base_url` and `error_sprite_url` in the test markup to point to
+your fork and the same commit.
 
 ## A. Testing the end state
 
@@ -42,23 +48,27 @@ branch, so a fork uses the same artwork the live recipe does.
    receives no updates from the published recipe, which is what you want —
    it also means nothing you do here can reach anyone else.
 
-2. **Set two polling URLs**, in this order. Order is load-bearing: the
-   markup reads weather from `IDX_0` and phrasing from `IDX_1`.
+2. **Update the test fork's form fields** from `config/settings.yaml`,
+   including the weather-source selector and WeatherAPI key field. TRMNL
+   settings are edited by hand; changing this YAML does not publish the
+   fields automatically.
 
-   ```
-   https://api.open-meteo.com/v1/forecast?latitude={{ lat_lon | split: ',' | first | strip | default: latitude }}&longitude={{ lat_lon | split: ',' | last | strip | default: longitude }}&hourly=temperature_2m,precipitation_probability,apparent_temperature,weather_code&current=temperature_2m,apparent_temperature,weather_code&forecast_days=1&timezone=auto
-   https://cdn.jsdelivr.net/gh/nikokoren/what-to-wear@<SHA>/lang/##{{ language | default: 'en' }}.json
-   ```
+3. **Set two polling URLs** from `config/polling_urls.txt`, in that
+   order. Keep the first conditional provider URL unchanged. In the second
+   URL, replace `nikokoren/what-to-wear@main` with your fork and pushed
+   commit SHA. Weather is `IDX_0`; phrasing is `IDX_1`.
 
-   The first line works whether the fork's form has `lat_lon`, the old
-   `latitude`/`longitude`, or both. `weather_code` must be in the
-   **hourly** list as well as the current one: without it snow forecasts
-   never fire (`tools/logic_test.py` checks the two agree).
+   The first URL selects one provider: Open-Meteo needs no key; WeatherAPI
+   needs your own key in the form. `lat_lon` and the legacy coordinates are
+   both supported. The Open-Meteo request includes `weather_code` in both
+   current and hourly data.
 
-3. **Paste `src/shared.liquid`** into the shared markup, and each of
+4. **Paste `src/shared.liquid`** into the shared markup, and each of
    `src/views/*.liquid` into its matching view.
 
-4. **Force Refresh** and look at the device.
+5. Select Open-Meteo and **Force Refresh**. Then select WeatherAPI.com,
+   enter your key, and Force Refresh again. Do not include a real key in
+   commits, screenshots or shared logs.
 
 If the tip is missing but the outfit still draws, the texts URL is the
 problem, not the markup — a `lang/*.json` that does not parse leaves
@@ -69,13 +79,26 @@ erroring. Fetch the URL yourself and pipe it through a JSON parser.
 
 This is the step that touches real users, so it is worth seeing once.
 
-1. On a second fork, set **one** polling URL — the Open-Meteo line only.
+1. On a second fork, set **one** polling URL — the conditional provider
+   line only. Leave Weather data source set to Open-Meteo for this test.
 2. Paste `src/shared.transitional.liquid` as the shared markup.
 3. It must render exactly what the current published recipe renders,
    because it carries the pre-rewrite corpus embedded in it.
 
 `tools/render_test.py` already proves the two markups agree line for line,
 but this confirms it against TRMNL's own Liquid rather than python-liquid.
+
+## Testing WeatherAPI.com
+
+Open-Meteo remains the default and does not need a key. To test WeatherAPI,
+select it in the plugin settings and enter your own WeatherAPI.com API key.
+The key is sent to WeatherAPI.com in the polling URL; do not put a real key
+in this repository or a shared screenshot. The conditional polling URL
+requests only the selected provider, and its response remains `IDX_0`.
+
+The test recipe is separate from the GitHub fork: forking a TRMNL recipe
+does not copy or publish GitHub files. The markup is pasted into the TRMNL
+editor, while the texts URL fetches the JSON from GitHub/jsDelivr.
 
 ## Seeing more than today's weather
 

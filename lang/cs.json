@@ -1,0 +1,1363 @@
+{
+  "$schema": "../lang/schema.json",
+  "meta": {
+    "code": "cs",
+    "name": "Čeština",
+    "schema": 1
+  },
+  "ui": {
+    "error_current": "Počasí se nepodařilo načíst. Zkuste to prosím později.",
+    "error_hourly": "Předpověď se nepodařilo načíst. Zkuste to prosím později.",
+    "error_short": "Počasí se nepodařilo načíst",
+    "error_location": "Není nastavené místo. Otevřete nastavení pluginu a vyberte ho.",
+    "error_location_short": "Není nastavené místo"
+  },
+  "garments": {
+    "n": [
+      "Šála",
+      "Zimní kabát",
+      "Bunda",
+      "Mikina s kapucí",
+      "Mikina"
+    ],
+    "a": [
+      "šálu",
+      "zimní kabát",
+      "bundu",
+      "mikinu s kapucí",
+      "mikinu"
+    ]
+  },
+  "buckets": [
+    "dnes ráno",
+    "kolem poledne",
+    "dnes odpoledne",
+    "dnes večer",
+    "v noci"
+  ],
+  "relative": [
+    "za hodinu",
+    "za dvě hodiny",
+    "za tři hodiny"
+  ],
+  "temp_0": {
+    "perfect": [
+      "To, co máš na sobě, ti dnes vydrží celý den.",
+      "V tomhle oblečení zvládneš celý den.",
+      "Počasí se dnes skoro nezmění. Nic převlékat nemusíš.",
+      "Tenhle outfit funguje celý den. Nic nepřidávej ani neodkládej.",
+      "Odteď až do večera stejné počasí. Jsi připravený.",
+      "Vyraz takhle a máš vystaráno na celý den.",
+      "V tomhle oblečení můžeš zůstat od rána do večera.",
+      "Obleč se takhle a můžeš vyrazit.",
+      "Všechno potřebné už máš na sobě.",
+      "Venku se nic nemění. Dnešní outfit úplně stačí.",
+      "Tohle oblečení tě provede celým dnem.",
+      "Dnešní outfit bude fungovat od rána do večera.",
+      "Na dnešek nic dalšího nepotřebuješ.",
+      "Počasí zůstane stejné. Můžeš vyrazit tak, jak jsi.",
+      "Dnes se nic neděje. To, co máš na sobě, stačí.",
+      "V tomhle vydržíš až do večera.",
+      "Venku klid. Tvoje oblečení taky může zůstat v klidu.",
+      "Počasí se drží při zemi. Ty můžeš vyrazit.",
+      "Celý den stejné podmínky, celý den stejný outfit.",
+      "Tohle oblečení můžeš nechat na sobě až do večera.",
+      "Dnes se nic nemění. Tenhle outfit je všechno, co potřebuješ.",
+      "Od rána do večera stejné počasí. Nemusíš nic řešit.",
+      "Oblečení se dnes nemusí měnit. Počasí zůstane klidné.",
+      "Můžeš vyrazit bez další vrstvy. Dnešek bude stejný.",
+      "Žádné změny na obzoru. Oblečení máš vyřešené.",
+      "Celý den vydržíš v tom, co už máš na sobě.",
+      "Venku se nic nechystá. Tenhle outfit stačí.",
+      "Počasí dnes drží. Oblečení může taky.",
+      "Vrstvy zůstanou celý den tam, kde jsou.",
+      "Nic dalšího dnes nepotřebuješ. Vyraz takhle."
+    ],
+    "arc_colder": [
+      "{GARMENT} půjde {WHEN} dolů, ale {WHEN2} ho zase využiješ. Přibal teplejší vrstvu.",
+      "{WHEN2} budeš {GARMENTA} potřebovat znovu a ještě něco teplejšího přes něj.",
+      "Později bude chladněji než teď. Nech si {GARMENTA} a přibal něco teplejšího.",
+      "{WHEN} se oteplí, pak bude chladněji než teď. Vezmi si vrstvu navíc.",
+      "Nejtepleji bude {WHEN}, večer se ochladí. Vezmi {GARMENTA} i další vrstvu.",
+      "{WHEN} půjde {GARMENT} dolů, {WHEN2} ho obleč znovu a přidej ještě jednu vrstvu."
+    ],
+    "arc_level": [
+      "{WHEN} vrstva půjde dolů, {WHEN2} zase nahoru. Nech si {GARMENTA} u sebe.",
+      "{WHEN} si {GARMENTA} sundáš a {WHEN2} ho budeš zase potřebovat.",
+      "Uprostřed dne bude tepleji, večer zase chladněji. Nech si vrstvu po ruce.",
+      "{GARMENT} půjde {WHEN} dolů, ale {WHEN2} ho budeš chtít zpátky.",
+      "{WHEN2} bude stejně chladno jako teď. Nezapomeň na {GARMENTA}.",
+      "{WHEN} si {GARMENTA} sundáš, {WHEN2} ho zase využiješ."
+    ],
+    "arc_warmer": [
+      "{GARMENT} půjde {WHEN} dolů a už se nevrátí.",
+      "{WHEN} se {GARMENTA} zbavíš a na zbytek dne máš klid.",
+      "Během dne se oteplí. S {GARMENTA} už můžeš počítat jako s odloženou věcí.",
+      "Později se trochu ochladí, ale ne tolik, abys {GARMENTA} znovu potřeboval.",
+      "{WHEN} odložíš jednu vrstvu a necháš ji dole až do večera.",
+      "Den skončí teplejší než začal, takže {GARMENTA} půjde {WHEN} dolů."
+    ],
+    "w_scarf": [
+      "Šálu můžeš {WHEN} odložit. Všechno ostatní zůstává.",
+      "{WHEN} bude dost teplo i bez šály. Schovej ji do kapsy.",
+      "Dnes půjde dolů jen šála. Zbytek oblečení zůstane.",
+      "{WHEN} odlož šálu, zimní kabát si ale nech.",
+      "Později bude mírněji, takže dolů půjde jen šála.",
+      "{WHEN} bude šála zbytečná. Kabát si nech."
+    ],
+    "w_coat": [
+      "Zimní kabát půjde {WHEN} dolů. Rozmysli si, kam s ním.",
+      "{WHEN} odložíš kabát. Měl bys mít místo, kam ho dát.",
+      "Později ti bude teplo i bez kabátu.",
+      "{WHEN} už nebudeš potřebovat péřovku. Pak ji ale budeš muset nést.",
+      "Kabát půjde {WHEN} dolů. Jestli můžeš, vezmi si tašku.",
+      "{WHEN} kabát nebude potřeba. Udělej si na něj místo.",
+      "Kabát si {WHEN} sundáš a pak ho poneseš.",
+      "{WHEN} ten kabát nejspíš poneseš v ruce.",
+      "Kabát půjde {WHEN} dolů a dál už ho nebudeš potřebovat.",
+      "Vezmi si tašku, pokud můžeš. Kabát půjde {WHEN} dolů.",
+      "{WHEN} už kabát jen poneseš. Najdi mu místo.",
+      "Kabát půjde dolů {WHEN}. Nezapomeň, že pak ho poneseš."
+    ],
+    "w_jacket": [
+      "{WHEN} sundej bundu, svaž si ji kolem pasu a pokračuj.",
+      "{WHEN} bundu odložíš. V tašce zabere jen málo místa.",
+      "Později bude takové teplo, že bundu odložíš. Dá se snadno nést.",
+      "{WHEN} už bundu potřebovat nebudeš. Přehoď si ji přes rameno.",
+      "Lehká bunda teď, žádná bunda {WHEN}. Snadno ji pak poneseš.",
+      "{WHEN} budeš mít o vrstvu méně. Bundu strčíš pod paži.",
+      "Bunda půjde {WHEN} dolů a pak ji poneseš v ruce.",
+      "Později končí bunda svou práci. Naštěstí je lehká.",
+      "{WHEN} rozepni bundu a pak ji odlož. Složíš ji do malého balíčku.",
+      "Bundu v ruce sneseš lépe než propocenou bundu na sobě.",
+      "{WHEN} skončí bunda na tvých rukou. Je ale lehká.",
+      "{WHEN} půjde bunda dolů. Pověs ji přes rameno nebo dej do tašky."
+    ],
+    "w_hoodie": [
+      "Mikina s kapucí půjde {WHEN} dolů. Svaž si rukávy kolem pasu.",
+      "{WHEN} mikinu odložíš. V tašce se snadno zmuchlá.",
+      "Později bude počasí na tričko. Mikina skončí kolem pasu.",
+      "{WHEN} už bude na mikinu s kapucí příliš teplo. Najdi jí místo.",
+      "{WHEN} mikinu sundej. Na přenesení stačí jedna ruka.",
+      "{WHEN} už přes tričko nic potřebovat nebudeš. Mikinu dej do tašky."
+    ],
+    "w_sweatshirt": [
+      "Mikina půjde {WHEN} dolů a skoro nic neváží.",
+      "{WHEN} budeš mít krátký rukáv. Mikinu si přehoď přes rameno.",
+      "Později bude dost teplo na odložení mikiny. Snadno ji poneseš.",
+      "{WHEN} bude lepší mikinu sundat. Jedna ruka ji unese.",
+      "Mikina půjde {WHEN} dolů. Svaž si ji kolem pasu.",
+      "{WHEN} budou ruce holé. Mikinu pak poneseš s sebou.",
+      "{WHEN} mikina doslouží. Sroluj ji a pokračuj.",
+      "{WHEN} bude počasí na tričko. Mikinu si uvaž kolem pasu.",
+      "{WHEN} mikinu svlékni. V tašce skoro nic nezabere.",
+      "Jakmile ji {WHEN} sundáš, vejde se do každé tašky.",
+      "Mikina se snadno nese a {WHEN} ji odložíš.",
+      "{WHEN} budeš muset mikinu někam dát — na rameno nebo do tašky."
+    ],
+    "w_water": [
+      "{WHEN} bude ještě větší horko. Vezmi si vodu a najdi stín.",
+      "Oblečení už nepomůže. Vezmi si lahev a často pij.",
+      "Než vyrazíš, naplň si lahev. Dnes bude pořádné horko.",
+      "{WHEN} horko zesílí. Pomůže stín a studená voda.",
+      "Pij víc, než myslíš, že potřebuješ. Drž se ve stínu.",
+      "{WHEN} zpomal, hledej stín a pij vodu. To je celý plán.",
+      "{WHEN} už není co svléknout. Zbytek zařídí voda.",
+      "{WHEN} přijde největší horko. Najdi stín a dál pij.",
+      "Lahev vody dnes pomůže víc než jakékoli oblečení.",
+      "{WHEN} se drž mimo slunce. Studená voda pomůže víc než další vrstva.",
+      "Odteď hlavně stín a voda. Oblečení už víc nezmůže.",
+      "Přes den popíjej vodu a choď po stinné straně ulice."
+    ],
+    "c_scarf": [
+      "Vezmi si šálu. {WHEN} ti kabát nechá krk odkrytý.",
+      "{WHEN} bude nejvíc mrznout na krk. Šála to vyřeší.",
+      "Dnes patří do tašky šála. Kabát nezakryje všechno.",
+      "{WHEN} bude krk potřebovat šálu. Přibal ji.",
+      "Kabát zahřeje dost, ale krk bude chtít {WHEN} šálu.",
+      "{WHEN} udeří pořádný chlad. Přidej šálu."
+    ],
+    "c_coat": [
+      "Vezmi si teplý kabát, ne lehkou bundu. {WHEN} bude mrznout.",
+      "Dnes přijde na řadu zimní kabát. Bunda {WHEN} stačit nebude.",
+      "Později bude počasí na pořádný kabát. Tenkou bundu nech doma.",
+      "Přibal zateplený kabát. Bunda přestane {WHEN} stačit.",
+      "{WHEN} bude mrznout. To znamená teplý kabát, ne lehkou bundu.",
+      "Čeká nás velký pokles teploty. Vezmi si nejteplejší kabát."
+    ],
+    "c_jacket": [
+      "Mikina {WHEN} stačit nebude. Přibal si bundu.",
+      "Než vyrazíš, přehoď si přes ruku bundu.",
+      "Jestli si dnes vezmeš jen jednu věc navíc, ať je to bunda.",
+      "{WHEN} si přes mikinu obleč bundu. To stačí.",
+      "{WHEN} bude na lehkou bundu. Vezmi si ji s sebou.",
+      "{WHEN} bude potřeba mikina i bunda. Každá zvlášť stačit nebude."
+    ],
+    "c_hoodie": [
+      "Cestou ven si vezmi mikinu. {WHEN} ji budeš chtít.",
+      "Dej mikinu do tašky a zbytek dne máš vyřešený.",
+      "{WHEN} bude počasí na mikinu. Vezmi si ji už teď.",
+      "{WHEN} budeš potřebovat právě jednu mikinu.",
+      "Na později něco s rukávy — mikina poslouží.",
+      "{WHEN} se ochladí. Mikina přes tričko bude stačit."
+    ],
+    "c_sweatshirt": [
+      "{WHEN} už holé ruce nebudou příjemné. Vezmi si mikinu.",
+      "Mikina to vyřeší. {WHEN} se ochladí.",
+      "Později přijde čas na dlouhé rukávy. Mikina přes tričko stačí.",
+      "Přibal mikinu. {WHEN} si tvoje ruce změny všimnou.",
+      "{WHEN} bude chladno na rukávy. Mikina úplně stačí.",
+      "Vezmi si něco s dlouhými rukávy, třeba mikinu nebo svetr.",
+      "{WHEN} rozhodnou rukávy. Stačí si vzít mikinu.",
+      "Cestou ven popadni mikinu. {WHEN} přijde chladnější vzduch.",
+      "{WHEN} samotné tričko stačit nebude. Vezmi si mikinu.",
+      "Mikina v tašce pokryje chladnější část dne.",
+      "Teď teplo, {WHEN} chladněji. Mikina ty dvě části propojí.",
+      "{WHEN} přijde počasí na mikinu. Vezmi si ji ještě před odchodem."
+    ],
+    "c_relief": [
+      "{WHEN} horko poleví. Další vrstvu nepotřebuješ.",
+      "{WHEN} zůstane teplo, jen ho bude méně. Nic měnit nemusíš.",
+      "Největší horko pomine a večer bude příjemnější. Nic nenos navíc.",
+      "{WHEN} přijde úleva od horka. To, co máš na sobě, stačí.",
+      "Teplo vystřídá o něco menší teplo. Další vrstva není potřeba.",
+      "Večer bude příjemněji. Už teď jsi oblečený správně.",
+      "{WHEN} skončí největší horko. Stejné oblečení, méně potu.",
+      "{WHEN} se ochladí, ale pořád bude teplo. Další vrstvu nepotřebuješ.",
+      "{WHEN} část horka odejde. Zbytek se dá zvládnout v tomhle oblečení.",
+      "Večerní vzduch bude příjemnější. Nic dalšího si oblékat nemusíš.",
+      "{WHEN} horko trochu ustoupí. Stejný outfit bude pohodlnější.",
+      "{WHEN} bude méně horko, ale rukávy pořád nepotřebuješ.",
+      "Teď horko, později jen teplo. Oblečení zůstane stejné.",
+      "Horký den skončí mírněji. Další vrstva nebude potřeba.",
+      "{WHEN} bude nejhorší horko za tebou. Nech si stejné oblečení.",
+      "{WHEN} vystřídá horko příjemné teplo. Žádná vrstva se nemění.",
+      "Teď se potíš, později bude příjemněji. Stejné oblečení zvládne obojí.",
+      "{WHEN} horko poleví, ale zima nebude. Přes oblečení nic nepřidávej."
+    ],
+    "perfect_evening": [
+      "Večer zůstane klidný. To, co máš na sobě, ho zvládne.",
+      "Dnes večer už se nic nezmění. Oblečení máš vyřešené.",
+      "Zbytek večera bude stejný. Další vrstva není potřeba.",
+      "Do konce dne zbývá málo a nic se nemění.",
+      "Den se chýlí ke konci a skončí tak, jak právě je.",
+      "Stejné počasí až do spaní. Nic převlékat nemusíš.",
+      "Na zbytek dne už nic měnit nemusíš.",
+      "Večer bude stabilní. Můžeš vyrazit tak, jak jsi.",
+      "Žádné překvapení. Oblečení pořád funguje.",
+      "Zbytek dne odpovídá tomu, co máš na sobě.",
+      "Klidný konec dne. Žádná další vrstva nepřijde.",
+      "Na večer jsi připravený. A tím dnešní předpověď končí.",
+      "Odteď až do konce dne stejný vzduch.",
+      "Jeden outfit dokončí celý den a už ho máš na sobě.",
+      "Poslední hodiny budou stejné. Nic se nesundává ani nepřidává.",
+      "Dnes už není co řešit. Večer zůstane stejný.",
+      "Čeká tě klidný večer a oblečení už tomu odpovídá.",
+      "Do konce dne zbývá málo a počasí se nezmění."
+    ],
+    "perfect_hot": [
+      "Horko vydrží celý den. Měj u sebe vodu.",
+      "Oblečení už víc nezmůže. Často pij a hledej stín.",
+      "Teplo nepoleví. Studená voda pomůže víc než oblečení.",
+      "Celý den bude horko. Choď ve stínu a víc pij.",
+      "Ochladit se nemá. Naplň si lahev, než vyrazíš.",
+      "Teď horko, později taky. Skutečná úleva je stín.",
+      "Lehčeji už se obléct nedá. Zbytek zařídí voda.",
+      "Skříň tohle nevyřeší. Pomůže stín, voda a pomalejší tempo.",
+      "Čeká tě dlouhý horký den. Když můžeš, dělej přestávky uvnitř.",
+      "Stejné horko celý den. Pij, ještě než dostaneš žízeň.",
+      "Horko se dnes nehne. Kdykoli můžeš, schovej se před sluncem.",
+      "Lehké oblečení dělá maximum. Zbytek je voda a stín."
+    ],
+    "perfect_cold": [
+      "Celý den bude chladno. Kabát stačí.",
+      "Mrzne a nepoleví to. Máš na sobě správné oblečení.",
+      "Žádné oteplení nepřijde. Nech si kabát celý den.",
+      "Chladný vzduch vydrží. Zapni se a vyraz.",
+      "Čepice, kabát, boty. Všechno využiješ až do večera.",
+      "Odteď bude stále chladno. Nic odkládat nebudeš.",
+      "Jedna teplá vrstva pokryje celý den. Už ji máš na sobě.",
+      "Pořádně se obléct je správně a správně to zůstane.",
+      "Později se neoteplí. Obleč se pořádně a tak zůstaň.",
+      "Zabal se teď a zůstaň zabalený. Zima nepoleví.",
+      "Stejný chlad každou hodinu. Teplý kabát bude celý den pracovat.",
+      "Zakryj si ruce i uši. Celý den zůstane stejně chladno."
+    ],
+    "theme_ny": [
+      "Počasí dnes nic nového nechystá. Obleč se a vykroč do nového roku.",
+      "Obloha dnes nemá žádné zprávy. Nový rok začíná klidně.",
+      "Klidný den na začátek roku. To, co máš na sobě, stačí.",
+      "Venku se nic nemění. Tvoje oblečení tě přenese do nového roku."
+    ],
+    "theme_ghd": [
+      "Dnešek se opakuje hodinu za hodinou. Jeden outfit stačí.",
+      "Počasí se pořád opakuje. Obleč se jednou a máš hotovo.",
+      "Podle počasí žádná změna, ať si svišť říká cokoli.",
+      "Stejný začátek i konec dne. Není co převlékat."
+    ],
+    "theme_pi": [
+      "Dnešní předpověď se opakuje jako nekonečné číslo. Nic se nemění.",
+      "Kulaté číslo, klidný den. Oblečení pokryje všechno.",
+      "Počasí se drží stejné, pořád a bez konce.",
+      "Rovnoměrný den od začátku do konce. Přemýšlej raději o koláči."
+    ],
+    "theme_force": [
+      "Počasí se celý den nemění. Nic převlékat nemusíš.",
+      "Klidná obloha, klidný den. Záložní outfit nepotřebuješ.",
+      "Dnes ti počasí neklade odpor. Obleč si, co je pohodlné, a vyraz.",
+      "Žádné vrstvy na výměnu. Venku bude klid."
+    ],
+    "theme_bike": [
+      "Na projížďku dobré počasí a vydrží celý den.",
+      "Cesta zpátky bude jako cesta tam. Nic se nezmění.",
+      "Stejný vzduch tam i zpět. Po cestě nic nesundáš.",
+      "Jednou se obleč a vyraz. Počasí vydrží."
+    ],
+    "theme_tdf": [
+      "Dlouhá rovinka dne. Není co měnit.",
+      "Počasí drží od startu do cíle. Jeď vlastním tempem.",
+      "Celý den na stejné vlně. Nic svlékat nebudeš.",
+      "Stejné podmínky každou míli. Outfit se nemění."
+    ],
+    "theme_okt": [
+      "Počasí zůstane celý den stejné. Jeden outfit stačí.",
+      "Dnes žádné zprávy od počasí. Den je jako dlouhá klidná hostina.",
+      "Venku klid. Času na dlouhý oběd bude dost.",
+      "Od rána do večera stejné podmínky. Obleč se a užívej den."
+    ],
+    "theme_spooky": [
+      "Dnes večer klidné počasí. Kostým další vrstvu nepotřebuje.",
+      "V předpovědi nic strašidelného. Celý večer bude stejný.",
+      "Na koledování stabilní počasí. To, co máš na sobě, stačí.",
+      "Ve tmě i na světle bude stejně. Není důvod cokoli měnit."
+    ],
+    "theme_thanks": [
+      "Celý den klidná obloha. Ideální zůstat doma a najíst se.",
+      "Venku nic nečeká. Zbytek zařídí trouba.",
+      "Počasí celý den nic nepředvede, pozornost patří stolu.",
+      "Venku bude pořád stejně. Procházka po večeři bude snadná."
+    ],
+    "theme_krampus": [
+      "Venku se dnes večer nic nemění. Drž se blízko a dávej pozor.",
+      "Počasí bude klidné, ať se venku potuluje kdokoli.",
+      "Obleč se a vyraz. Večer zůstane stejný, i se zvonky.",
+      "Obloha dnes nepřekvapí. Průvod se o to postará sám."
+    ],
+    "theme_nikolo": [
+      "Počasí se nemění. U dveří možná čeká něco dobrého.",
+      "Venku celý den stejně. Dnes večer patří boty ke dveřím.",
+      "Od svítání do tmy stejné počasí. Jeden outfit stačí.",
+      "Venku klid. To, co máš na sobě, vydrží celý den."
+    ],
+    "theme_xmas": [
+      "Počasí se dnes nemění. Den má na práci dost jiných věcí.",
+      "Dnes se nemusíš přizpůsobovat počasí. Doma i venku je stejně.",
+      "Tohle je dnešní outfit. Dnes ho nikdo kontrolovat nebude.",
+      "Předpověď si vzala volno. Můžeš taky."
+    ]
+  },
+  "precip_0": {
+    "wetter_maybe": [
+      "Možná {WHENP} zaprší. Deštník skoro nic neváží, tak si ho vezmi.",
+      "Možná bude pršet, možná ne. S deštníkem jsi připravený na obojí.",
+      "{WHENP} hrozí déšť. Pro jistotu přibal deštník.",
+      "Deštník v tašce tě ochrání, kdyby se déšť objevil.",
+      "{WHENP} možná zaprší, možná ne. Vezmi si deštník tak jako tak.",
+      "Déšť není jistý, ale pravděpodobný dost. Přibal si deštník.",
+      "{WHENP} se může rozpršet. Deštník za to místo v tašce stojí.",
+      "Dej si deštník do tašky. {WHENP} možná zaprší.",
+      "{WHENP} je malá šance na déšť. Deštník ji pokryje.",
+      "{WHENP} se mohou mraky protrhnout. Deštník to vyřeší.",
+      "Předpověď si deštěm není jistá. Vezmi si deštník i tak.",
+      "Deštník do tašky pro jistotu. {WHENP} může pršet."
+    ],
+    "wetter_maybe_j": [
+      "Možná zaprší i později, tak si vezmi deštník.",
+      "Déšť není jistý, ale deštník stojí za to.",
+      "A možná zaprší, deštník se bude hodit.",
+      "Navíc hrozí déšť. Deštník stojí za nošení.",
+      "Přibal deštník: déšť není jistý, ale pravděpodobný.",
+      "Je tu i šance na déšť. Deštník se snadno nese.",
+      "Možná taky zaprší. Vezmi si deštník.",
+      "Déšť se může přidat. Deštník se hodí.",
+      "Navíc hrozí déšť, deštník pojede s tebou.",
+      "Vezmi si taky deštník — déšť není jistý, ale blízko.",
+      "Možná se přidá i déšť. Deštník zabere málo místa.",
+      "Deštník pokryje i možnost deště."
+    ],
+    "wetter": [
+      "{WHENP} přijde déšť. Vezmi si deštník, nebude to trvat dlouho.",
+      "Popadni deštník. {WHENP} zaprší a pak se vyjasní.",
+      "{WHENP} přijde krátký déšť. Deštník to zvládne.",
+      "Přibal deštník. Déšť přijde a brzy odejde.",
+      "{WHENP} zmokneš, pak bude zase sucho. Deštník tě ochrání.",
+      "Déšť nebude dlouhý, ale přijde. Vezmi si deštník."
+    ],
+    "wetter_j": [
+      "Navíc přijde déšť, tak si vezmi deštník.",
+      "Čeká nás přeháňka — deštník do tašky.",
+      "A na chvíli zaprší. Deštník to pokryje.",
+      "Déšť se přidá, deštník stojí za to.",
+      "Někdy během dne zaprší. Vezmi si deštník.",
+      "Přibal deštník, déšť nás dnes nemine.",
+      "Později taky zaprší. Vezmi si deštník."
+    ],
+    "wetter_long": [
+      "{WHENP} začne pršet a vydrží to celé hodiny. Vezmi si deštník.",
+      "{WHENP} dorazí déšť na několik hodin. Deštník bude pracovat.",
+      "{WHENP} přijde dlouhý déšť. Vezmi si pořádný deštník.",
+      "Dnes bude deštník potřeba, déšť potrvá několik hodin.",
+      "Jakmile {WHENP} začne pršet, jen tak nepřestane. Vezmi si deštník.",
+      "Většinu dne bude vytrvale pršet. Deštník s sebou."
+    ],
+    "wetter_long_j": [
+      "A k tomu několik hodin deště. Vezmi si deštník.",
+      "Déšť se zdrží, takže si vezmi pořádný deštník.",
+      "Déšť na delší dobu. Deštník a dobré boty.",
+      "Navíc bude většinu dne pršet. Deštník určitě.",
+      "Přidá se dlouhý déšť, vezmi si deštník.",
+      "Celé odpoledne může pršet. Deštník se vyplatí.",
+      "Čeká nás několik hodin deště. Vezmi si deštník."
+    ],
+    "drier": [
+      "Později přestane pršet. Zbytek dne bude suchý.",
+      "Teď prší, později bude sucho. To nejhorší pomine.",
+      "Déšť ustane. Deštník nebudeš potřebovat celý den.",
+      "Mokrý začátek, suchý konec. Pak už bude lépe.",
+      "Déšť zeslábne a úplně přestane. Večer bude sucho.",
+      "Za pár hodin bude venku sucho."
+    ],
+    "drier_j": [
+      "A než den skončí, déšť ustane.",
+      "Déšť taky přejde. Pak bude sucho.",
+      "Později déšť zeslábne.",
+      "Déšť pomalu odchází. Pak bude sušší počasí.",
+      "Během dne se vyčasí.",
+      "Teď mokro, později sucho. Takový bude dnešek.",
+      "Později přestane pršet."
+    ],
+    "stays_wet": [
+      "Dnes bude pršet celý den bez přestávky.",
+      "Teď prší a bude pršet dál. Takový je celý den.",
+      "Déšť nepoleví. Mokro bude až do večera.",
+      "Vytrvalý déšť od rána do večera. Nic dnes neuschne.",
+      "Teď mokro, v poledne mokro, večer taky mokro.",
+      "Déšť tu s námi zůstane celý den. Počítej s tím."
+    ],
+    "stays_wet_j": [
+      "A déšť vydrží až do večera.",
+      "Déšť nepřestane. Celý den stejný příběh.",
+      "Navíc bude pořád mokro, bez přestávky.",
+      "A k tomu déšť bez konce.",
+      "Déšť se dnes nezastaví.",
+      "A k tomu nepřetržitý déšť.",
+      "Celý den mokro, bez suché přestávky."
+    ],
+    "snow_coming": [
+      "{WHENP} začne sněžit. Vezmi si boty s podrážkou, chodníky budou klouzat.",
+      "Dnes boty s pořádným vzorkem. {WHENP} napadne sníh.",
+      "{WHENP} přijde sníh. Boty budou důležitější než cokoli jiného.",
+      "Později dávej pozor na cestu, přijde sníh a zem bude kluzká.",
+      "{WHENP} začne sněžit. Vezmi si pořádné boty, ne tenisky.",
+      "{WHENP} bude sněžit. Důležitý je vzorek na podrážce."
+    ],
+    "snow_coming_j": [
+      "A k tomu sníh. Obuj boty, ve kterých to neklouže.",
+      "Později přijde sníh. Zkontroluj si boty.",
+      "Navíc bude sněžit. Záleží hlavně na obuvi.",
+      "Čeká nás i sníh. Boty, ne tenisky.",
+      "A k tomu sníh. Vezmi si boty s pořádnou podrážkou.",
+      "Někdy přijde sníh. Dnes se hodí pevné boty.",
+      "Navíc sníh. Obuj boty s dobrou přilnavostí."
+    ],
+    "wet_again": [
+      "Déšť na chvíli ustane, ale {WHENP} se vrátí. Nech si deštník u sebe.",
+      "Uprostřed dne bude chvíli sucho, pak {WHENP} znovu zaprší. Nezapomeň deštník.",
+      "Na pár hodin se vyčasí. Déšť se {WHENP} vrátí, tak deštník neodkládej."
+    ],
+    "wet_again_j": [
+      "Déšť si dá pauzu a pak se vrátí. Nech si deštník.",
+      "Chvíli bude sucho a pak znovu zaprší. Deštník nech po ruce."
+    ]
+  },
+  "temp_10": {
+    "perfect": [
+      "Dnešek nemá na programu nic. Oblečení, které máš, vydrží.",
+      "Předpověď nenavrhuje nic, co by stálo za akci. Bez vrstvy navíc.",
+      "Počasí si dnes odpracuje minimum. Outfit nepotřebuje posily.",
+      "Žádná vrstva dnes neopouští stanoviště.",
+      "Den zůstane stabilní. Nic nemusíš nosit ani rozhodovat.",
+      "Věšák i stojan na deštníky mají volno.",
+      "Všechny vrstvy zůstávají ve službě.",
+      "Počasí má klidnou směnu, skříň ještě klidnější.",
+      "Co máš na sobě teď, budeš mít později. Předpověď nemá druhé dějství.",
+      "Stejný outfit na začátku i na konci dne. Počasí nesmlouvá.",
+      "Dnešní předpověď je rovná čára. Nic se nesundává ani nepřidává.",
+      "Jednou se obleč a hotovo. Obloha nic nepřepisuje.",
+      "Jeden outfit, jedna směna, žádné předávání.",
+      "Předpověď je plochá. Co máš na zádech, zvládne všechno.",
+      "Ani tepleji, ani chladněji natolik, aby se měnila vrstva.",
+      "Dnes zůstávají ramínka plná. Outfit už máš.",
+      "Den bez pohyblivých částí. Nic nepřidávej, nic neodkládej.",
+      "Rukávy zůstanou tam, kde jsou. Počasí na ně nic nechystá.",
+      "Vzduch si drží pozici. Záložní vrstva nejde do akce.",
+      "Dnešní rozpis nemá žádné střídání. Oblečení dokončí práci.",
+      "Počasí čeká. Outfit pokryje všechno, co by mohlo vymyslet.",
+      "Nuda, která tě ušetří nošení věcí celé odpoledne.",
+      "Žádná vrstva dnes nekončí. Všechny vydrží do zavíračky.",
+      "Podmínky se nehýbou. Dnes se mění jen čas.",
+      "Předpověď je dost plochá na ignorování. Oblékni se a mysli na něco jiného.",
+      "Vrstvy zůstávají na místě, deštník chytá prach.",
+      "Od začátku do konce stejné. Skříň nemá co řešit.",
+      "Ani jedno rozhodnutí. Šatník je udělal už za tebe.",
+      "Vítr, slunce i teplota se shodly na minimu. Můžeš taky.",
+      "Předpověď nic nedodá. Oblečení udrží pozici celý den."
+    ],
+    "arc_colder": [
+      "{GARMENT} skončí {WHEN} směnu a {WHEN2} se vrátí. Přibal vrstvu navrch.",
+      "{GARMENT} půjde {WHEN} dolů, {WHEN2} zpátky, ale stačit nebude. Vezmi si víc.",
+      "Den skončí chladněji, než začal. Přibal si něco teplejšího než {GARMENTA}.",
+      "{WHEN} dolů, {WHEN2} zase nahoru, ale už to nestačí. Přidej vrstvu.",
+      "Dnes dvě změny: {WHEN} odlehčit, {WHEN2} přitopit. A to druhé chce další vrstvu.",
+      "{GARMENTA} čeká cesta tam i zpět, ale den se ochladí. Vezmi posily."
+    ],
+    "arc_level": [
+      "{GARMENT} má dělenou směnu: {WHEN} dolů, {WHEN2} zpátky. Nech si ho.",
+      "{WHEN} dolů, {WHEN2} zase nahoru. {GARMENTA} mezitím nikam neodkládej.",
+      "Den skončí stejně jako začal. Co sundáš, musí jít s tebou.",
+      "Uprostřed teplo, na obou koncích chladno. Vrstva zůstává u tebe.",
+      "{GARMENT} půjde {WHEN} dolů a {WHEN2} ho chceš zpátky. Ber ho s sebou.",
+      "Nech si {GARMENTA} po ruce. {WHEN2} se vrátí stejný chlad."
+    ],
+    "arc_warmer": [
+      "{GARMENT} skončí {WHEN} a nevrátí se. Později jen trochu zchladne.",
+      "{WHEN} už {GARMENTA} nebudeš potřebovat. Později nebude taková zima.",
+      "Dnešek vyhraje teplo. Odložená vrstva zůstane odložená.",
+      "{GARMENT} doslouží {WHEN}. Pozdější ochlazení za návrat nestojí.",
+      "{WHEN} {GARMENTA} odlož. Pak už se neochladí natolik, aby se vracel.",
+      "Dnes nic nevyžaduje {GARMENTA} dvakrát. Jakmile půjde dolů, zůstane tam."
+    ],
+    "w_scarf": [
+      "{WHEN} končí jen šála. Kabát, čepice i boty pokračují.",
+      "Šála změní stav {WHEN}. Zbytek oblečení vydrží.",
+      "Šála skončí v kapse a zbytek výbavy pokračuje.",
+      "{WHEN} povol šálu. Je to jediná vrstva, kterou dnes nepotřebuješ.",
+      "{WHEN} jde ze služby šála. Všechno ostatní zůstává.",
+      "Šála přestane {WHEN} vydělávat. Pak pojede v kapse."
+    ],
+    "w_coat": [
+      "{WHEN} končí péřovka a stává se největší věcí, kterou poneseš.",
+      "Až {WHEN} odložíš péřovku, bude to zavazadlo. Rozmysli si, kam s ní.",
+      "Tak velký kabát se nesloží potichu. Dnes půjde dolů.",
+      "Volná ruka nebo místo v tašce: {WHEN} péřovka končí tak jako tak.",
+      "Teď hřeje, {WHEN} bude jen přítěž. To je cena chladného rána.",
+      "Péřovka bude {WHEN} zbytečná a nebude kam ji dát.",
+      "{WHEN} přestane být oblečením a stane se velkým měkkým kufrem.",
+      "Zimní kabát se nesloží do malého balíčku. {WHEN} půjde dolů.",
+      "Péřovka půjde {WHEN} dolů. Pak zabere celou ruku.",
+      "Kabát přestane {WHEN} pracovat, ale vážit bude pořád stejně.",
+      "Rozmysli si, kam {WHEN} dáš péřovku. Nikam se nevejde slušně.",
+      "Nést zimní kabát je otrava. Tenhle půjde dolů ještě před setměním."
+    ],
+    "w_jacket": [
+      "Bunda končí {WHEN} směnu. Pak pojede na ruce.",
+      "{WHEN} rukávy kolem pasu, bunda má odpracováno.",
+      "Počítej s bundou dole a v cestě po zbytek dne.",
+      "Ráno je bunda oblečení, pak zavazadlo.",
+      "Je lehká, ale {WHEN} stejně potřebuje místo.",
+      "Teď oblečení, {WHEN} náklad. Užitečná bude kratší část dne.",
+      "Jakmile ji {WHEN} sundáš, budeš ji nést v ruce.",
+      "Bunda není těžká, ale {WHEN} ji pořád budeš muset držet.",
+      "{WHEN} ji sundáš z ramen a převezme ji ruka.",
+      "{WHEN} se hodí volná ruka. Bunda ji bude potřebovat.",
+      "{WHEN} rozepnout a sundat. Taška získá spolucestujícího.",
+      "Dopoledne užitečná, pak věc bez místa. Takový je její den."
+    ],
+    "w_hoodie": [
+      "Mikina s kapucí podá {WHEN} výpověď. Hodilo by se místo, kam ji dát.",
+      "{WHEN} půjde dolů a moc malá nebude.",
+      "Mikina se snadno nese. Naštěstí půjde {WHEN} dolů.",
+      "Mikina přestane hřát a její rukávy budou dělat pásek.",
+      "{WHEN} bude mikina jen těžké tričko, které nemá kam jít.",
+      "Kolem pasu, v tašce, nebo v ruce: {WHEN} půjde dolů."
+    ],
+    "w_sweatshirt": [
+      "Mikina doslouží {WHEN}. Zbytek dne zvládne tričko pod ní.",
+      "{WHEN} vyhrají krátké rukávy. Mikina stráví odpoledne přes ruku.",
+      "Až mikinu sundáš, nebude aspoň těžké ji nést.",
+      "{WHEN} mikinu svlékni. Tričko pod ní převezme směnu.",
+      "Jedna vrstva navíc {WHEN}. Mikina půjde dolů.",
+      "Mikina {WHEN} končí a dál pojede jako zavazadlo.",
+      "{WHEN} dolů. Pak už je mikina jen věc, kterou držíš.",
+      "Uprostřed dne se z mikiny stane věc na nošení.",
+      "Nejdřív vyhrnout rukávy, pak ji {WHEN} sundat.",
+      "{WHEN} už tričko pomoc nepotřebuje, takže mikina pojede v tašce.",
+      "Po sundání zabere mikina sotva místo. Aspoň nějaká útěcha.",
+      "{WHEN} den mikinu přeroste. Dolů a už ne zpátky."
+    ],
+    "w_water": [
+      "{WHEN} už oblečení nemá co nabídnout. Nastupuje voda a stín.",
+      "Horko {WHEN} přidá. Další vrstva už není, vezmi si vodu.",
+      "{WHEN} už není co svléknout. Pomůže jedině stín.",
+      "Pitný režim dnes přebírá práci. Šatník už předal všechno.",
+      "{WHEN} už není co odložit. Lahev je celý plán.",
+      "{WHEN} horko stoupne. Stín, voda a pomalejší tempo.",
+      "{WHEN} už není ani steh, který by šel sundat. Vezmi si vodu.",
+      "Šatník splnil úkol. {WHEN} už bude pracovat jen stín.",
+      "Horko stoupá výš, než oblečení pomůže. Napij se dřív, než dostaneš žízeň.",
+      "{WHEN} už nic nesundáš. Pohodlí teď musí zařídit stín.",
+      "Doplň si vodu, {WHEN} horko přidá a outfit už nemá odpověď.",
+      "{WHEN} už není stín volitelný. Další vrstva pohodlí nepřinese."
+    ],
+    "c_scarf": [
+      "Kabát zakryje všechno kromě krku. {WHEN} začne ten rozdíl být znát.",
+      "Šála rozhodne {WHEN}, jestli kabát stačí, nebo skoro stačí.",
+      "Vezmi šálu. Chlad {WHEN} zamíří přesně na místo, které kabát nechává volné.",
+      "Zima jde {WHEN} po krku a kabát končí u límce. Přibal šálu.",
+      "Šálu do tašky. Kabát se snaží, ale u límce končí.",
+      "I dobrý kabát končí u límce. {WHEN} si toho chlad všimne."
+    ],
+    "c_coat": [
+      "{WHEN} je počasí na kabát, ne na bundu. Bunda ten spor prohraje.",
+      "Lehká bunda {WHEN} nestačí. Vezmi zimní kabát.",
+      "Zimní kabát se vrací do služby. Nic lehčího už nestačí.",
+      "Vezmi teplý kabát. Tenký {WHEN} neobstojí.",
+      "{WHEN} mrzne. To znamená silný kabát, ne lehký.",
+      "Teplota výrazně klesne. Přibal nejteplejší kabát."
+    ],
+    "c_jacket": [
+      "Mikina to zatím zvládá, ale {WHEN} už ne. Vezmi i bundu.",
+      "Vítr projde mikinou. Přibal bundu dřív, než z toho bude téma dne.",
+      "{WHEN} bavlna přestane stačit. Do tašky patří bunda.",
+      "Vezmi bundu. {WHEN} z mikiny zůstane jen tenká látka s kapucí.",
+      "Mikina teď drží pozici, později nastoupí bunda.",
+      "{WHEN} bude potřeba něco se zipem. Mikina na to stačit nebude."
+    ],
+    "c_hoodie": [
+      "Mikina váží málo a {WHEN} vyřeší všechno. Vezmi ji s sebou.",
+      "{WHEN} tričko samo stačit nebude. Mikina v tašce to jistí.",
+      "Večer bude chladnější, než vypadá. Mikina za místo stojí.",
+      "Cestou ven popadni mikinu. {WHEN} vzduch přestane být přívětivý.",
+      "{WHEN} přijde počasí na mikinu. Jedna v tašce pokryje zbytek dne.",
+      "Jedna mikina v tašce vyřeší pokles teploty. Nic jiného se nemění."
+    ],
+    "c_sweatshirt": [
+      "{WHEN} už holé ruce nebudou dobrý nápad. Mikina to vyřeší.",
+      "Mikina doplní, co bude chybět. {WHEN} to nebude mnoho, ale poznáš to.",
+      "Později budou potřeba rukávy. Mikina jede s tebou.",
+      "Teď tričko, {WHEN} už ne. Přibal mikinu.",
+      "Chladnější část dne si žádá mikinu. Dej jí jednu.",
+      "Přibal mikinu. {WHEN} vzduch ztratí teplo a nevrátí ho.",
+      "Mikina v tašce tě {WHEN} ušetří dohadování s počasím.",
+      "Vezmi něco s rukávy. {WHEN} holé ruce prohrají.",
+      "{WHEN} krátké rukávy stačit nebudou. Mikina pojede s tebou.",
+      "{WHEN} se ochladí a ruce si toho všimnou jako první.",
+      "Něco s rukávy patří do tašky. Ještě dnes to použiješ.",
+      "{WHEN} přijde počasí na mikinu. Lepší v tašce než doma na věšáku."
+    ],
+    "c_relief": [
+      "{WHEN} horko konečně končí směnu. Pořád je teplo, ale nic nenos navíc.",
+      "Nejhorší část horka {WHEN} končí. Outfit pokračuje beze změny.",
+      "Později bude příjemněji. Další vrstvu k tomu nepotřebuješ.",
+      "{WHEN} máš vrchol horka za sebou. Pohodlněji, bez další vrstvy.",
+      "{WHEN} část horka zmizí. Zbytek zvládne stejné oblečení.",
+      "Teplota {WHEN} poleví, ale ne tolik, aby bylo třeba vrstvy.",
+      "{WHEN} horko ustoupí. Pořád teplo, pořád bez další vrstvy.",
+      "Horko {WHEN} povolí, ale nedostane se k tomu, co řeší šatník.",
+      "Pořád horko, pak méně horko. Vrstvy do toho nepatří.",
+      "{WHEN} vrcholné horko ustoupí příjemnějšímu počasí.",
+      "Slunce {WHEN} povolí sevření. Oblečení se kvůli tomu nemění.",
+      "{WHEN} bude teplo místo horka. To je celé zlepšení.",
+      "{WHEN} už to nebude k nevydržení, jen teplo. Oblečení stejné.",
+      "Teď horko, později méně horko. Nic s sebou kvůli tomu nenos.",
+      "{WHEN} přijde úleva v podobě menšího horka. Outfit zůstává.",
+      "Den přestane {WHEN} vařit. Pořád bude teplo, nic neměň.",
+      "{WHEN} dorazí chladnější vzduch, ale ne dost na rukávy.",
+      "{WHEN} horko ztratí sílu. Oblečení, které máš, je pořád správné."
+    ],
+    "perfect_evening": [
+      "Den už se chystá zavřít. To, co máš, ho dokončí.",
+      "Večer zůstane takový, jaký je. Nic se do spaní nezmění.",
+      "Na oblečení do konce dne už není co řešit.",
+      "Co máš na sobě, dokončí večer. Nic dalšího nepřijde.",
+      "Počasí pro dnešek končí. Oblečení nechává tak, jak ho našlo.",
+      "Vzduch zůstane celý večer stejný. Nic dalšího nedorazí.",
+      "Poslední část dne bude klidná. Outfit už svůj případ vyhrál.",
+      "Takový večer nic nežádá. To, co máš, stačí.",
+      "Zbytek večera poběží jako poslední hodina.",
+      "Počasí drží až do večera. Překvapení došla.",
+      "Předpověď dnes nic dalšího nepřidá. Končí v klidu.",
+      "Tohle je poslední stav dne a žádné drama nepřijde.",
+      "Ať den dělal cokoli, už skončil. Večer zůstane stejný.",
+      "Outfit dokončí směnu beze změny. Večer taky.",
+      "Dnes večer už žádné předávání směny. Poslední vrstva vydrží.",
+      "Až do noci stejné počasí. Předpověď už šla domů.",
+      "Večer je zařízený. Oblečení, ve kterém jsi vyšel, pořád funguje.",
+      "Odteď do tmy jeden stav a nic dalšího za ním."
+    ],
+    "perfect_hot": [
+      "Horko se usadilo na celý den. Šatník už dal, co mohl.",
+      "Stálé horko, oblečení už nic nenabídne. Zbytek zvládne voda.",
+      "Už není co sundat. Stín teď musí odvést práci.",
+      "Šatník skončil. Zbývá voda, stín a trpělivost.",
+      "Horko vydrží. Plná lahev je lepší než cokoli dalšího ze skříně.",
+      "Slunce dnes nevynechá směnu. Stín pokryje to, co oblečení neumí.",
+      "Žádná vrstva už horko nevyřeší. Pij víc, než se ti chce.",
+      "Celý den stejné horko. Jediné užitečné navíc je voda.",
+      "Dlouhý horký den. Outfit má maximum, stín ho podpoří.",
+      "Skříň došla s nápady. Odpoledne patří vodě a stínu.",
+      "Tohle horko šatník nezajímá. Pomůže pomalejší tempo.",
+      "Celý den horko. Než někam vyrazíš, doplň si lahev."
+    ],
+    "perfect_cold": [
+      "Chlad drží celý den. Všechno, co máš na sobě, se hodí.",
+      "Zima se nikam nechystá a vrstvy taky ne.",
+      "Zimní výbava vydrží celý den. Nic nesundávej předčasně.",
+      "Odteď bude stále chladno. Kabát má celou směnu.",
+      "Dnes nic neroztaje. Kabát vydrží až do konce.",
+      "Zima bude mít stejnou pracovní dobu jako ty. Takto oblečený jsi v pořádku.",
+      "Celý den bude pořádně chladno. Všechno si nech.",
+      "Žádná úleva. Teplý kabát má dnes hlavní úkol.",
+      "Čepice i boty zůstávají na místě celý den.",
+      "Chlad se usadí. Oblečení, které už máš, to pokryje.",
+      "Den patří zimě. Do večera nic nesundávej.",
+      "Stejný chlad po celý den. Outfit je správně a zůstane."
+    ],
+    "theme_ny": [
+      "První letošní předpověď nic nenavrhuje. Klidný začátek pro šatník.",
+      "Novoroční předsevzetí počasí: zůstat přesně stejné.",
+      "Dnes se nic nemění. To je na rok plný změn slabý začátek.",
+      "Nový kalendář, stejný vzduch. Včerejší oblečení pořád platí."
+    ],
+    "theme_ghd": [
+      "Dnešní předpověď je včerejší předpověď. Obleč se stejně a zítra taky.",
+      "Podmínky se opakují a s nimi outfit. Nikdo se nic nového neučí.",
+      "Zase stejně. Den se opakuje a oblečení taky.",
+      "Stejné podmínky jako včera. I svišť ví, jak to dopadne."
+    ],
+    "theme_pi": [
+      "Předpověď drží do poslední desetinné čárky. Nic zaokrouhlovat nemusíš.",
+      "Den se otočí a vrátí stejný. Žádná vrstva se nepohne.",
+      "Dnes je počasí rovné jako kruh. Outfit ho pokryje celý.",
+      "Není co počítat. To, co máš na sobě, je celé řešení."
+    ],
+    "theme_force": [
+      "Počasí drží pozici. Outfit nepotřebuje posily.",
+      "Předpověď nebojuje. To, co máš na sobě, vyhrává bez odporu.",
+      "Klidný den, žádná vrstva se nemusí povolávat.",
+      "Všechno venku drží plán. To se často nestává."
+    ],
+    "theme_bike": [
+      "Dobré počasí na kolo a vydrží. Cestou nic nesundáš.",
+      "Podmínky na cestě zůstanou. Oblečení funguje tam i zpět.",
+      "Celý den stejné, nic nemusíš sundávat v půlce kopce.",
+      "Obloha ti jízdu nezkazí. Outfit zůstane stejný."
+    ],
+    "theme_tdf": [
+      "Rovná etapa předpovědi. Žádné kopce ani změny vrstev.",
+      "Počasí dnes jede v balíku a nic zajímavého nevymýšlí.",
+      "Žádný únik počasí. Co máš na sobě, vydrží až do cíle.",
+      "Stabilní až do cíle. Outfit to zvládne bez doprovodného vozu."
+    ],
+    "theme_okt": [
+      "Celý den stejné počasí. Nic nesundávej ani nepřidávej.",
+      "Obloha se usadila u dlouhého stolu a nic dalšího si neobjednala.",
+      "Dnešní menu se nemění. Outfit zvládne celou hostinu.",
+      "Jedno klidné kolo za druhým. Oblečení stačí na všechna."
+    ],
+    "theme_spooky": [
+      "V předpovědi nic nestraší, což je na tom nejpodivnější.",
+      "Venku žádné překvapení. To, co máš, přežije celou noc.",
+      "Stálé počasí, stálý kostým. Nic pod něj nepřidávej.",
+      "Předpověď je mrtvě klidná. Vrstvy vydrží až do konce."
+    ],
+    "theme_thanks": [
+      "Obloha nic nepřinesla. Oblečení pokryje celý den.",
+      "Stejné podmínky, žádný nášup. Outfit má správnou porci.",
+      "Dnes není co porcovat. Vrstvy zůstanou tak, jak jsou.",
+      "Vzduch se nemění. Jediná přetížená bude trouba."
+    ],
+    "theme_krampus": [
+      "Počasí se dnes večer chová slušně. Ostatní venku ne.",
+      "Venku klid. To, co máš, vydrží i přes zvonky.",
+      "Obloha tě dnes netrestá. Outfit přežije bez změny.",
+      "Počasí se chová slušně. Všechno ostatní má řetězy."
+    ],
+    "theme_nikolo": [
+      "Noční zásilka už dorazila. Předpověď k tomu nic nepřidá.",
+      "Dnešní počasí není co rozbalovat. Oblečení vydrží.",
+      "Klidný den doručený včas. Žádná vrstva se nevymění.",
+      "Obloha dnes nic dobrého ani zlého nepřinesla. Oblečení zůstává."
+    ],
+    "theme_xmas": [
+      "Celý den stejně. Oblečení vydrží přes večeři i po ní.",
+      "Předpověď si vzala volno, stejně jako ostatní. Nic řešit nemusíš.",
+      "Z oblohy dnes žádné dárky. Oblečení vydrží, než se uklidí stůl.",
+      "Všechno zůstává. Jediný příspěvek počasí je, že nepřekáží."
+    ]
+  },
+  "precip_10": {
+    "wetter_maybe": [
+      "{WHENP} je déšť předběžně v plánu. Deštník nic nestojí, i když ho nepoužiješ.",
+      "{WHENP} může pršet. Deštník je levná pojistka.",
+      "Déšť je na seznamu {WHENP}, ale nepotvrzený. Vezmi si deštník.",
+      "Mraky se {WHENP} ještě nerozhodly. Deštník může jet s tebou.",
+      "{WHENP} možná déšť, možná nic. Deštník rozhodne za tebe.",
+      "Zavřený deštník nic nestojí a {WHENP} může pršet.",
+      "Mraky si {WHENP} nechávají otevřené možnosti. Ty můžeš taky.",
+      "{WHENP} možná přijde přeháňka. Vezmi si deštník a zneškodni ji.",
+      "Nic není potvrzené, ale deštník se do tašky vejde.",
+      "Předpověď váhá. Deštník je nejlevnější způsob, jak to neřešit.",
+      "{WHENP} někde mezi suchem a deštěm. Vezmi si deštník.",
+      "Šance je tak napůl. Zavřený deštník váží méně než pochybnosti."
+    ],
+    "wetter_maybe_j": [
+      "Možná taky zaprší. Nevyužitý deštník nic nestojí.",
+      "Je tu šance na déšť a deštník je levná pojistka.",
+      "Mraky možná dodrží slovo. Deštník stojí za to.",
+      "Déšť není jistota, ale deštník jede tak jako tak.",
+      "Přibal deštník, třeba to mraky myslí vážně.",
+      "Možná bude mokro. Zavřený deštník nic nestojí.",
+      "Déšť možná přijde. Deštník nic nestojí.",
+      "Déšť není slíbený, ale deštník pokryje i možnost.",
+      "Může zapršet a deštník to levně vyřeší.",
+      "Vezmi deštník. Když si to mraky rozmyslí, nic se nestane.",
+      "Mraky možná dodrží slovo. Deštník to jistí.",
+      "Déšť je možný, ale nepotvrzený. Jeden deštník a nemusíš to řešit."
+    ],
+    "wetter": [
+      "{WHENP} se ukáže déšť a dlouho nevydrží. Vezmi si deštník.",
+      "Déšť přijde {WHENP} jen na krátkou směnu. Deštník se hodí.",
+      "{WHENP} přijde krátká přeháňka. Deštník ji pokryje.",
+      "{WHENP} bude mít deštník jednu práci a brzy skončí.",
+      "{WHENP} je v plánu krátký déšť. Deštník si odpracuje pár minut.",
+      "{WHENP} přijde mokrá chvíle. Krátká, ale deštník vezmi."
+    ],
+    "wetter_j": [
+      "Přidá se krátký déšť, tak si vezmi deštník.",
+      "Navíc přijde přeháňka. Deštník do tašky.",
+      "A na chvíli zaprší. Deštník pokryje celou epizodu.",
+      "Déšť se přidá, deštník stojí za to.",
+      "Čeká nás mokrá chvilka. Deštník ji zvládne.",
+      "Vezmi si deštník, déšť se ukáže a rychle odejde.",
+      "Krátký déšť navíc. Jeden deštník stačí."
+    ],
+    "wetter_long": [
+      "{WHENP} začne pršet a vydrží celé hodiny. Deštník má směnu.",
+      "{WHENP} se déšť usadí na několik hodin. Vezmi si deštník.",
+      "{WHENP} začne pršet na dlouhou dobu. To chce pořádný deštník.",
+      "{WHENP} bude deštník pracovat naplno, déšť jen tak neskončí.",
+      "Jakmile {WHENP} začne pršet, konec nebude brzy. Vezmi si deštník.",
+      "{WHENP} přijde dlouhý déšť, delší než přestávka na kávu."
+    ],
+    "wetter_long_j": [
+      "A k tomu několik hodin deště. Deštník má plnou směnu.",
+      "Déšť se zdrží a deštník nebude mít přestávku.",
+      "Přidá se několik hodin deště. Deštník patří do tašky.",
+      "Čekají nás hodiny deště, tak si vezmi deštník.",
+      "Dlouhé mokro navíc. Deštník půjde do služby.",
+      "Deštník budeš držet celé hodiny, déšť nikam nespěchá.",
+      "Hodiny deště navíc. Deštník si to odpracuje."
+    ],
+    "drier": [
+      "Déšť dokončuje směnu. Skončí dřív než den.",
+      "Déšť přejde. Obloha už nemá co shazovat.",
+      "To, co teď padá, skončí. Deštník si pak odpočine.",
+      "Déšť už se hádá naposledy. Do večera bude sucho.",
+      "Teď mokro, pak sucho. Déšť odchází.",
+      "Obloha odpracuje zbytek a končí. Pak bude sucho."
+    ],
+    "drier_j": [
+      "Déšť také odchází a celý den nevydrží.",
+      "A déšť ustane, deštník má pak odpoledne volno.",
+      "Teď mokro, než den skončí, sucho.",
+      "Déšť taky pomalu končí. Obloha už má skoro hotovo.",
+      "Navíc přestane pršet. Zbytek dne bude suchý.",
+      "Přeháňka dochází. Pak se vyčasí.",
+      "Déšť končí dřív než pracovní doba."
+    ],
+    "stays_wet": [
+      "Dnešní déšť nemá v kalendáři žádnou přestávku.",
+      "Bez pauzy. Déšť si zabral celý den.",
+      "Prší a bude pršet dál. Na suché okno nečekej.",
+      "Déšť zůstává, takže nemá cenu ho přečkávat.",
+      "Dnes bude pršet od začátku do konce. Deštník zůstává otevřený.",
+      "Pořád stejně. Mraky nemají nic jiného na práci."
+    ],
+    "stays_wet_j": [
+      "Déšť tu bude celý den, žádnou pauzu nečekej.",
+      "A zůstane mokro. Přestávka se nechystá.",
+      "Déšť celý den navíc. Nic neuschne.",
+      "Ani úleva nepřijde. Déšť má plnou směnu.",
+      "Ani suchá chvilka. Déšť nikam nejde.",
+      "Navíc nepřestane pršet. Celý den bude mokrý.",
+      "Žádná přestávka. Déšť si zabral den."
+    ],
+    "snow_coming": [
+      "{WHENP} má sněžit. Vezmi boty s podrážkou, deštník je jen doplněk.",
+      "{WHENP} sníh pokryje chodník. Obuj boty s pořádným vzorkem.",
+      "{WHENP} přijde sníh. Boty budou důležitější než cokoli jiného.",
+      "{WHENP} bude sněžit. Tohle je problém obuvi, ne kabátu.",
+      "{WHENP} se budou hodit pevné boty. Sníh udělá zem kluzkou.",
+      "{WHENP} rozhoduje přilnavost podrážky. Deštník o tom nerozhodne."
+    ],
+    "snow_coming_j": [
+      "Přidá se sníh, boty jsou důležitější než kabát.",
+      "Bude i sníh. Dnes je přilnavost důležitější než nepromokavost.",
+      "Přijde sníh. Vyplatí se přemýšlet o botách.",
+      "Sníh následuje. Vzorek na podrážce pomůže víc než deštník.",
+      "A sníh. Tohle je otázka bot.",
+      "Později se přidá sníh a zem klouže. Vezmi pevné boty.",
+      "Navíc sníh. Záleží na podrážce, ne na deštníku."
+    ],
+    "wet_again": [
+      "Déšť si dá pár hodin pauzu a {WHENP} se vrátí. Deštník zůstává ve službě.",
+      "Tohle je přestávka, ne konec. {WHENP} znovu zaprší, tak deštník neodkládej.",
+      "Chvíli sucho, pak druhé kolo {WHENP}. Deštník ještě neskončil."
+    ],
+    "wet_again_j": [
+      "Déšť si dává jen pauzu. Deštník zůstává ve službě.",
+      "Déšť si odpočine a vrátí se. Deštník ještě nekončí."
+    ]
+  },
+  "temp_11": {
+    "perfect": [
+      "Dnes se nic nemění, takže se na oblečení nemůžeš vymlouvat.",
+      "Jeden outfit na celý den. Stejně se převlékneš dvakrát.",
+      "Nic nenosíš navíc a nic nerozhoduješ. Zkus to nepřekombinovat.",
+      "Celý den stejné. Jediný soupeř je tvoje potřeba něco měnit.",
+      "Oblékni se a přestaň. Na displej se stejně podíváš znovu.",
+      "To, co sis vzal, dnes opravdu funguje. Nezvykej si.",
+      "Počasí dnes nemá názor. Zbývá jen ten tvůj, kterému nevěřím.",
+      "Stejný outfit od dveří ke dveřím. Stejně postojíš u skříně.",
+      "Klidný den. Něco ke starostem si stejně najdeš.",
+      "Displej ukáže celý den totéž. Podíváš se na něj ještě čtyřikrát.",
+      "Vyber si něco. Funguje to. Půlhodina rozhodování ne.",
+      "Tvůj první nápad je dnes správně. To musí být matoucí.",
+      "Nic nepřidávej, nic nesvlékej a na nic to nesváděj.",
+      "Nuda v dobrém slova smyslu. Záložní vrstvu si stejně zabalíš.",
+      "Den stojí. Jediná proměnná jsi ty a tvoje výsledky znáš.",
+      "Jednou se obleč a hotovo. V poledne už to náladu nezlepší.",
+      "Dnes se po tobě nic nechce. Stejně se oblečeš moc teple.",
+      "Vezmi si, co máš na sobě. Počasí s tebou jednou souhlasí.",
+      "Každá hodina stejná. Tři převleky to nezlepší.",
+      "Žádný háček ani zvrat. Stejně budeš nějaký hledat.",
+      "Vydrž: co máš na sobě, bude správně i před spaním.",
+      "Celý den rovina. Stejně se někoho zeptáš, co si bere na sebe.",
+      "Podmínky se nehýbou. Tvoje jistota ano, každou půlhodinu.",
+      "Počasí ti nedává důvod reagovat. Zkus se rozhodnout bez něj.",
+      "Až domů bude stejně. Důslednost je jediná věc, které nevěříš.",
+      "Obleč se a odejdi. To je celý pokyn, stejně se dvakrát zdržíš.",
+      "Počasí bez zajímavostí. Stejně ho několikrát okomentuješ.",
+      "Dnes nemusíš být chytrý. Přesto nad tím strávíš deset minut.",
+      "Venku žádné drama. Nějaké si vyrobíš cestou ven.",
+      "Počasí vydrží. Měnit se bude jen tvůj názor."
+    ],
+    "arc_colder": [
+      "{GARMENT} půjde {WHEN} dolů a {WHEN2} zpátky, ale stačit nebude. Vezmi další vrstvu.",
+      "Večer bude chladněji než teď. Jedna vrstva je sázka; přibal druhou.",
+      "Ráno se oblečeš na teď a {WHEN2} toho budeš litovat. Přidej vrstvu.",
+      "{WHEN} dolů, {WHEN2} zpátky a pořád málo. Vezmi něco navíc.",
+      "{WHEN2} samotný {GARMENT} nestačí. Přidej vrstvu, dokud jsi doma.",
+      "Jedna vrstva je dnešní optimismus. Vezmi {GARMENTA} a ještě něco navíc."
+    ],
+    "arc_level": [
+      "{GARMENT} půjde {WHEN} dolů a {WHEN2} zpátky. Neztrať ho, to se ti stává.",
+      "{WHEN} dolů, {WHEN2} zase nahoru. Nenechávej ho někde ležet.",
+      "{WHEN2} budeš {GARMENTA} chtít zpátky. Tentokrát ho nezapomeň.",
+      "Den skončí stejně chladný jako začal. Ta vrstva není volitelná.",
+      "{WHEN} se ho zbavíš, {WHEN2} ho chceš zpět. Židle není šatna.",
+      "{WHEN2} ho ještě potřebuješ. Až ho {WHEN} sundáš, nech si ho u sebe."
+    ],
+    "arc_warmer": [
+      "{GARMENT} jde {WHEN} dolů a zůstane tam. Neoblíkej se na ráno.",
+      "Jakmile ho {WHEN} sundáš, je konec. Nic nenos navíc.",
+      "{WHEN} končí jeho služba, ať si tvoje ranní intuice říká cokoli.",
+      "{WHEN} sundáš {GARMENTA} a už ho nebudeš chtít zpátky. Jednou tomu věř.",
+      "Den končí teplejší. Přestaň balit věci na počasí, které už skončilo.",
+      "{WHEN} {GARMENTA} odlož. Pozdější pokles nestojí za tvoje pojistky."
+    ],
+    "w_scarf": [
+      "{WHEN} je šála navíc. Necháš ji na židli. Zase.",
+      "{WHEN} bude dost teplo bez šály. Přesně takhle se šály ztrácejí.",
+      "{WHEN} jde šála dolů. Zbytek zůstává, i když se cítíš svobodně.",
+      "Šálu {WHEN} rozmotáš a dalších šest hodin ji poneseš.",
+      "Šála končí, kabát ne. Neplánuj svlékat všechno.",
+      "{WHEN} dolů šála, péřovka zůstává. Taková je svoboda."
+    ],
+    "w_coat": [
+      "{WHEN} jde péřovka dolů a stává se zavazadlem. To sis neplánoval.",
+      "{WHEN} bude potřeba někam dát obří kabát. Vyřešíš to ve dveřích.",
+      "{WHEN} bude na péřovku moc teplo. Nemáš tašku, samozřejmě.",
+      "Odpoledne budeš kabát objímat, protože nošení věcí do plánu nedáváš.",
+      "Svléct péřovku {WHEN} tě připraví o jednu ruku.",
+      "Kabát dnes půjde dolů. Nikdo ho nenese elegantně, nejmíň ty.",
+      "{WHEN} péřovka přestane být oblečením a stane se taškou, kterou nemáš.",
+      "Svléknout péřovku zní jako svoboda, dokud ji neneseš oběma rukama.",
+      "{WHEN} si svlékneš spacák s rukávy.",
+      "Dnes plánují úložný prostor tvoje ruce. To nikdy nefunguje.",
+      "{WHEN} se oteplí a kabát bude někam potřeba dát. Židle není systém.",
+      "Péřovka se špatně nosí. Stejně ji povezeš přes ruku."
+    ],
+    "w_jacket": [
+      "Bunda bude {WHEN} zbytečná. Stejně si ji necháš a budeš tomu říkat odhodlání.",
+      "{WHEN} ji sundáš a poneseš, protože kolem pasu si ji neuvážeš.",
+      "{WHEN} bude dost teplo. K sundání se dostaneš o čtyři ulice později.",
+      "Budeš tvrdit, že ti v bundě není horko, až do chvíle, kdy ji poneseš.",
+      "Bunda bude zbytečná a nebudeš ji mít kam dát.",
+      "{WHEN} půjde dolů a volná ruka s ní. Naplánuj si to, nebo ne.",
+      "{WHEN} z ní bude věc v ruce. Poneseš ji špatně.",
+      "Bunda půjde {WHEN} dolů, ať s tím souhlasíš, nebo ne. Kam s ní?",
+      "{WHEN} rukávy přestanou být užitečné. Pak jen převážíš bundu.",
+      "Sundej ji {WHEN}, nebo se zpotíš. Zatím jsi vždycky volil pot.",
+      "Sundáš ji o čtyři ulice později, než měl. To je tvůj styl.",
+      "Teď zapnutá, pak zbytečná a přes ruku. Prostřední krok vynecháš."
+    ],
+    "w_hoodie": [
+      "{WHEN} bude mikina moc teplá. Než uznáš porážku, zpotíš se.",
+      "{WHEN} dolů. Svaž si ji kolem pasu a říkej tomu styl.",
+      "{WHEN} necháš kapuci nahoře z loajality, ne kvůli počasí.",
+      "Mikina skončí kolem pasu. Vždycky. Přijmi to dřív.",
+      "Jakmile ji sundáš, poneseš ji. Venku žádné háčky nejsou.",
+      "{WHEN} bude na mikinu příliš teplo. Stejně ji necháš z trucu."
+    ],
+    "w_sweatshirt": [
+      "{WHEN} mikina přestane pomáhat. Ještě kilometr ji stejně necháš.",
+      "{WHEN} ji sundáš. Teď jsi člověk, který drží mikinu.",
+      "Vydržíš deset minut a pak mikina skončí na tvé ruce.",
+      "Později bude mikina jen věc, kterou neseš. Věděl jsi to už doma.",
+      "{WHEN} to vzdej. Mikina skončila, tvrdohlavost nikoho neochladí.",
+      "Ať si {WHEN} říkáš cokoli, mikina skončí na tvé ruce.",
+      "{WHEN} bude po mikině. Pak je to náklad bez tašky.",
+      "Mikina {WHEN} skončí. Uvázat ji kolem pasu je tvoje rozhodnutí.",
+      "Sundej ji, i když počkáš, až ti bude viditelně nepříjemně.",
+      "{WHEN} ji svlékni, nebo dál předstírej. Předstírání neochladí.",
+      "Ruce z ní nakonec vytáhneš a odpoledne ji poneseš.",
+      "{WHEN} rukávy přestanou být užitečné. Pak poneseš mikinu na slunci."
+    ],
+    "w_water": [
+      "{WHEN} oblečení dojdou nápady. Napij se dřív, než začneš dramatizovat.",
+      "{WHEN} už není co svléknout. Vodu i stín stejně vynecháš.",
+      "{WHEN} budeš tvrdit, že nemáš žízeň. Vezmi si lahev a potichu si dokaž opak.",
+      "Tohle horko outfit nevyřeší. Stín a voda, které stejně hledat nebudeš.",
+      "{WHEN} horko stoupne a šatník skončí. Napij se, nebo si stěžuj.",
+      "{WHEN} vrcholí horko. Voda, stín a pomalá chůze — vše ignoruješ.",
+      "Šatník nemá odpověď. Voda ji má, dva kroky od dveří.",
+      "{WHEN} bude tepleji, látka nepomůže. Naplň lahev, než zapomeneš.",
+      "{WHEN} zvol stín, ne tvrdohlavost. Horko už tě jednou porazilo.",
+      "{WHEN} teplota stoupá nad možnosti oblečení. Napij se dřív než potom.",
+      "Žádná vrstva už nejde dolů. Hydratace je tvoje poslední možnost.",
+      "{WHEN} horko stoupne. Voda, pomalejší krok, stín — nic z toho neděláš."
+    ],
+    "c_scarf": [
+      "Kabát krk nezakryje. Vezmi šálu, o které přísaháš, že ji máš.",
+      "Přibal šálu. Nebo si užij chlad, který si najde cestu za límec.",
+      "Mezi kabátem a bradou zůstává mezera. Později vyhraje. Šálu do tašky.",
+      "{WHEN} si budeš schovávat bradu do límce místo toho, abys vzal šálu.",
+      "Šála nic neváží a zachrání cestu domů. Stejně ji necháš ležet.",
+      "Později bude na holý krk zima. Šála je hned vedle."
+    ],
+    "c_coat": [
+      "Lehká bunda {WHEN} nestačí. Vrať se pro pořádný kabát.",
+      "{WHEN} je počasí na kabát. Chvíli se budeš hádat a prohraješ.",
+      "Bunda, po které saháš, později nestačí. Vezmi tu teplou.",
+      "{WHEN} mrzne. Bunda, se kterou vyjednáváš, ten spor nikdy nevyhrála.",
+      "Vyjdeš v lehké bundě a {WHEN} toho budeš litovat. Zimní kabát čeká.",
+      "Zimní kabát, ne bunda, která je technicky kabátem. Víš, jaký je rozdíl."
+    ],
+    "c_jacket": [
+      "Mikina není bunda. Později ten rozdíl poznáš. Vezmi skutečnou bundu.",
+      "Rozhodl ses, že mikina {WHEN} stačí. Nestačí. Popadni bundu.",
+      "{WHEN} bude počasí na bundu. Ta tvoje čeká na věšáku.",
+      "Mikina, kterou máš, {WHEN} přestane stačit. Bunda to vyřeší.",
+      "Vezmi si bundu. Flís, kapuce ani optimismus se nepočítají.",
+      "{WHEN} bude mikina jen tričko s ambicemi. Bunda do tašky."
+    ],
+    "c_hoodie": [
+      "Vezmi si mikinu. Stejně odejdeš bez ní, i když nic neváží.",
+      "Tričko teď stačí, {WHEN} ne. Mikina je dva kroky daleko.",
+      "{WHEN} bude chladněji. Mikina vyřeší mezeru, pokud ji pozveš.",
+      "{WHEN} ti nepomůže překřížit ruce. Vezmi mikinu, kterou zapomínáš.",
+      "Vezmi si mikinu. Brání ti jen víra, že dnes to bude jiné.",
+      "Lehká a přesně to, co {WHEN} chceš. Pořád leží na topení."
+    ],
+    "c_sweatshirt": [
+      "{WHEN} holé ruce přestanou být dobrý nápad. Vezmi mikinu.",
+      "Rukávy, nebo husí kůže a zapírání. To druhé nezahřeje.",
+      "Ruce, které necháš venku, podají stížnost. Přibal mikinu.",
+      "{WHEN} budeš chtít rukávy. Mikina. Taška. Teď.",
+      "Teď teplo, {WHEN} méně. Mikina to vyřeší, nechat ji doma ne.",
+      "Mikina nezabere místo a vyřeší večer. Stejně ji necháš na židli.",
+      "Přibal rukávy. Zkřížené ruce nikdy teplo nevytvořily.",
+      "{WHEN} se ochladí. Tričko už stačit nebude. Taška, mikina, hotovo.",
+      "Mikina nic neváží a {WHEN} pomůže. Tvoje zůstane na židli.",
+      "Vezmi si rukávy. Večerní já už teď nemá právo hlasovat.",
+      "{WHEN} se mírné počasí změní v chlad. Holé ruce prohrají.",
+      "Mikina v tašce vyřeší večer. Stejně ji necháš doma."
+    ],
+    "c_relief": [
+      "{WHEN} horko poleví, žádná vrstva se nepřidá. Ber to jako výhru.",
+      "{WHEN} chladněji, pořád teplo a nic neneseš. Ano, opravdu.",
+      "Budeš hledat háček. Žádný není — {WHEN} se prostě ochladí.",
+      "Nejhorší horko skončí. Stejný outfit, žádné vrstvy, žádná debata.",
+      "{WHEN} bude příjemněji, ale ne chladno. Obleč se stejně a vyraz.",
+      "Úleva {WHEN}, žádná vrstva navíc. Aspoň nemáš výmluvu na náladu.",
+      "{WHEN} bude vrchol za tebou. Pořád teplo, pořád stejný outfit.",
+      "Horko {WHEN} poleví, ale žádná změna oblečení není potřeba.",
+      "Nejhorší část skončí {WHEN}. Co máš na sobě, zůstane.",
+      "{WHEN} už nebude takové horko. Pořád ale bez další vrstvy.",
+      "Odpoledne přestane útočit. Méně utrpení, stejně si postěžuješ.",
+      "{WHEN} bude méně horko, ne chladno. Přidat vrstvu by byla chyba.",
+      "Vrchol jsi přežil. Zbytek bude teplý a bez vrstev.",
+      "Horko poleví. Outfit nemusíš upravovat, i když budeš chtít.",
+      "Nejhorší hodina je za tebou. Oblečení nech tam, kde je.",
+      "{WHEN} poleví, ale zima nebude. Další vrstva netřeba.",
+      "{WHEN} bude teplo místo horka. Stejně tomu budeš říkat nesnesitelné.",
+      "{WHEN} končí nejhorší část. Vrstvy nech doma, outfit stačí."
+    ],
+    "perfect_evening": [
+      "Dnešek už nic nechce. Ty už jsi to čtyřikrát změnil.",
+      "Večer zůstane stejný. Další převlečení nic nezmění.",
+      "Oblečený správně, konečně. Zbývá hodina světla, aby sis to ověřil.",
+      "Dnes už není co vrstvit. Stejně něco přerovnáš.",
+      "Až do postele stejné počasí. Přestaň se v tom vrtat.",
+      "Zbytek večera bude jako poslední hodina. Nech si to, co máš.",
+      "Stabilní večer. To se o tvém oblékání říct nedá.",
+      "Převlékl ses třikrát. Teď už to nech být.",
+      "Co máš na sobě, bude fungovat i o půlnoci. Ustálit to je těžší.",
+      "Večer se nehýbe. Jestli jsi dnes nevyšel, počasí za to nemůže.",
+      "Dnešní večer odpovídá předpovědi. Displej se nezmění, i když kontroluješ.",
+      "Tohle je dnešní outfit. Pozdní změny ti nikdy nepomohly.",
+      "Venku i doma bude večer stejně. Jedno z toho se počítá jako život.",
+      "Dnešní směna končí. Rozhodnutí už jsi udělal šest.",
+      "Do tmy klid. Celý den ses oblékal na jiné počasí.",
+      "Večer bude stálý. Třetí outfit byl v pořádku, stejně jako první.",
+      "Až do spaní stejné. Začni plánovat zítřejší výmluvu.",
+      "Zbývá pár hodin a nic se nehýbe. Pořád ses nerozhodl vyjít."
+    ],
+    "perfect_hot": [
+      "Horko zůstane. Oblečení přestalo být odpovědí už před snídaní.",
+      "Celý den stín a voda. Tvůj seznam úkolů psal optimista.",
+      "Horko se nehýbe. Odpolední plány zkrať na polovinu.",
+      "Látka už nic nenabízí. Voda ano, ale nevezmeš si ani jedno.",
+      "Horko vydrží. Ambiciózní procházka vyjednává s fyzikou.",
+      "Pij víc, než myslíš. Pak ještě víc. Nikdy ti to nestačí.",
+      "Úleva dnes nepřijde. Stín pomůže, tvrdit, že jsi v pohodě ne.",
+      "Vážné horko celé hodiny. Zpomal, pij a zruš polední plán.",
+      "Outfit dělá maximum. Zbytek jsou stín, voda a pokora.",
+      "Klobouk, studená voda, nízká očekávání. Vezmeš si jedno z toho.",
+      "Vrcholné horko ještě několik hodin. Zůstat uvnitř není prohra.",
+      "Stálé horko. Tělo potřebuje vodu častěji než telefon kontrolu."
+    ],
+    "perfect_cold": [
+      "Zima vydrží. Kabát na obrázku je celá odpověď.",
+      "Dnes už tepleji nebude. Obleč se podle toho a přestaň doufat.",
+      "Teď správně, za soumraku taky. Péřovku stejně zpochybníš.",
+      "Celý den mrzne. Žádná chytrá střední cesta tu není.",
+      "Zimní výbava na celý den. Lehčí bunda na věšáku lže.",
+      "Chlad nepoleví. Ani vrstvy, se kterými jsi vyšel.",
+      "Čepice, boty, teplý kabát. Ano, i na rychlou cestu do obchodu.",
+      "Později se to nezlepší. Nedostatečné oblečení si poneseš celý den.",
+      "Silný a stálý chlad. Desetiminutová procházka potrvá patnáct minut.",
+      "Boty a teplý kabát, žádné vyjednávání. Stejně to zkusíš.",
+      "Pochybnosti tě nezahřejí. Kabát byl správně včera i dnes.",
+      "Je zima a zůstane. Předpověď první nemrkne."
+    ],
+    "theme_ny": [
+      "Předpověď se nehýbe. Novoroční předsevzetí už nemá výmluvu.",
+      "Nový rok a počasí už toho dnes zvládá víc než ty.",
+      "Stabilní podmínky. První den nového já je zařízený.",
+      "Počasí si nic nepředsevzalo. Ty máš čas do oběda."
+    ],
+    "theme_ghd": [
+      "Den sviště. Vezmeš si to co včera a nazveš to tradicí.",
+      "Stejné podmínky, stejný outfit. Tomu říkáš rozmanitost.",
+      "Dnešek se opakuje. Ty budeš opakovaně kontrolovat displej.",
+      "Změna zase nepřijde. Ještě šestkrát si přečteš stejnou předpověď."
+    ],
+    "theme_pi": [
+      "Čísla pokračují do nekonečna, předpověď stojí. Jen tvoje váhání se hýbe.",
+      "Podmínky drží do absurdního počtu desetinných míst. Obleč se.",
+      "Dnes nic iracionálního. Jen tvoje rozhodování o oblečení.",
+      "Venku je nekonečno. Tvoje ranní oblékání taky, jen méně půvabně."
+    ],
+    "theme_force": [
+      "Stabilní počasí. Věř instinktu a tomu, co už máš na sobě.",
+      "Předpověď svými pocity nezměníš. Stejně zůstane.",
+      "Dnes se nic nemění. Oblečení je tvoje rozhodnutí, tak za ním stůj.",
+      "Celý den klid. Stejně budeš váhat, jako by závisela galaxie."
+    ],
+    "theme_bike": [
+      "Stabilní počasí na kolo. Poslední výmluva je pryč.",
+      "Předpověď se nemění. Překážkou je jen pohovka a ty.",
+      "Rovné podmínky. Kopec je pořád kopec, to je na tobě.",
+      "Počasí tě nezastaví. Stav pneumatik už je tvoje starost."
+    ],
+    "theme_tdf": [
+      "Počasí drží jako rovná etapa. Outfit nemusí útočit.",
+      "Podmínky dnes neprorazí. Přestaň hledat únik.",
+      "Jeden outfit na každý dnešní kopec. Nohy jsou jiná debata.",
+      "Počasí až do cíle stabilní. Tempo už je tvoje věc."
+    ],
+    "theme_okt": [
+      "Venku stabilní. Uvnitř stanu si podmínky řídíš sám.",
+      "Venku se nic nezmění. Naplánuj si cestu domů.",
+      "Podmínky stojí. Tvoje úsudky jsou jediná proměnná.",
+      "Počasí se nehýbe. To, co se večer bude houpat, nebude předpověď."
+    ],
+    "theme_spooky": [
+      "Dnes večer se nic nemění. Kostým je větší riziko než předpověď.",
+      "Na koledování stabilní počasí. Strašidelnější jsou tvoje volby oblečení.",
+      "Celý večer klid. Jediná hrůza je, co sis oblékl.",
+      "Po setmění stejné počasí. Outfit tě bude mrzet jako každý rok."
+    ],
+    "theme_thanks": [
+      "Celý den stejné. Procházku po jídle nemusíš plánovat.",
+      "Venku se nic nemění. O jednu věc méně k vyjednávání.",
+      "Stálé podmínky. Energii můžeš věnovat jiným rozhodnutím.",
+      "Počasí stojí. Jediná proměnná je tvoje chuť jít ven."
+    ],
+    "theme_krampus": [
+      "Dnes večer se mění jen to, kdo tě kontroluje. Obleč se správně.",
+      "Venku klid, žádné výmluvy. Ignorovat displej se zapíše.",
+      "Počasí drží celý večer. Tvoje ignorování se nezapomíná.",
+      "Klidná noc. Obleč se rozumně a nebudeš na seznamu."
+    ],
+    "theme_nikolo": [
+      "Klidné počasí. Co jsi nechal u dveří, tam pořád je.",
+      "Předpověď nemá překvapení. To za dveřmi není počasí.",
+      "Počasí dnes nic nepředvede. Zbývá, jestli ses choval dobře.",
+      "Podmínky stojí. Tvoje rozhodnutí se jako vždy kontrolují."
+    ],
+    "theme_xmas": [
+      "Celý den stejně. Oblečení doma musí fungovat i venku.",
+      "Stabilní počasí. Procházka čeká jen na tvoji vůli.",
+      "Předpověď stojí. Ven jít je tvoje rozhodnutí, ne problém počasí.",
+      "Celý den stejné. Stejně budeš hledat na displeji výmluvu."
+    ]
+  },
+  "precip_11": {
+    "wetter_maybe": [
+      "{WHENP} možná zaprší. Deštník je levná pojistka, kterou stejně necháš doma.",
+      "{WHENP} může pršet. Vsadíš na opak jako vždycky a půlka sázek prohraje.",
+      "Vezmi deštník pro jistotu, nebo ho nech doma a zítra to všem vysvětluj.",
+      "Možná zaprší, možná ne. Rozhodneš se podle okna a vyrazíš bez deštníku.",
+      "{WHENP} je slušná šance na déšť. Přesně takhle tě už nachytal.",
+      "{WHENP} může pršet. Deštník váží míň než tvoje výmluva.",
+      "{WHENP} je reálná šance na déšť. Z okna ji stejně odhadneš špatně.",
+      "{WHENP} to může dopadnout oběma způsoby. V obou máš špatné výsledky.",
+      "{WHENP} déšť není jistý, ale deštník neváží skoro nic.",
+      "{WHENP} je déšť možný. Vsadíš na sucho a pak popíšeš následky.",
+      "Pro jednou si vezmi deštník. Obloha může mít vlastní plány.",
+      "{WHENP} je šance tak napůl. Tvoje přehnaná jistota ji nezlepší."
+    ],
+    "wetter_maybe_j": [
+      "Možná zaprší a deštník stejně zůstane u dveří.",
+      "Je tu šance na déšť. Vezmi si deštník a jednou můžeš mít pravdu.",
+      "Možná zaprší. Vsadíš proti tomu jako vždycky.",
+      "Navíc hrozí déšť, který sis už rozmluvil. Deštník.",
+      "A možná zaprší. „Možná“ tě už promáčelo. Deštník.",
+      "Déšť je možný. Tvoje možnosti nemají dobrou bilanci.",
+      "Možná zaprší. Deštník, nebo obvyklá sázka.",
+      "Déšť je možný. Pohled z okna není předpověď.",
+      "Může zaprší. Sázka není totéž co rozhodnutí.",
+      "Šance na déšť je slušná. Deštník, nebo známá lítost.",
+      "Hrozí déšť. Přejdeš to mávnutím ruky a pak budeš naštvaný.",
+      "Možná zaprší. Deštník nikdy nebyl tak těžký."
+    ],
+    "wetter": [
+      "{WHENP} přijde déšť. Tou dobou už budeš bez deštníku, z vlastního rozhodnutí.",
+      "Vezmi si deštník, {WHENP} začne pršet. Kapuce ti nikdy nepomohla.",
+      "{WHENP} zaprší. Je čas vzít deštník, který stejně nevezmeš.",
+      "{WHENP} krátký déšť, dost dlouhý na zničení oblečení i nálady.",
+      "Deštník teď, ne {WHENP}, až budeš venku a mokrý.",
+      "Deštník čeká u dveří a {WHENP} začne pršet. Tyhle věci se u tebe nepotkají."
+    ],
+    "wetter_j": [
+      "Deštník taky — ano, ten, který odložíš, jakmile přestane pršet.",
+      "Přijde déšť. Kapuce ti nikdy nepomohla, ale zkusíš to znovu.",
+      "Navíc déšť. Vezmi si deštník, který už sis zakázal.",
+      "A déšť. Podíváš se na oblohu, řekneš „dobrý“ a zmokneš.",
+      "Taky zaprší. Deštník tě stojí jen trochu hrdosti.",
+      "Vezmi si deštník. „Je moc těžký“ není argument.",
+      "Déšť taky. Deštník je hned vedle. Pořád."
+    ],
+    "wetter_long": [
+      "{WHENP} začne pršet na hodiny, ne na chvíli. Deštník si vezmi.",
+      "{WHENP} se déšť usadí a neodejde. Přečkat ho není plán.",
+      "{WHENP} začne pršet na hodiny. Běh od dveří ke dveřím nevyjde.",
+      "Vezmi si deštník. {WHENP} začne déšť, který vydrží déle než ty.",
+      "{WHENP} dlouhý déšť. Zkusíš ho přečkat a prohraješ.",
+      "{WHENP} se déšť usadí na hodiny. Deštník není volitelný."
+    ],
+    "wetter_long_j": [
+      "A k tomu hodiny deště. Deštník jede s tebou.",
+      "Déšť se přidá a žádná přestávka nepřijde.",
+      "Vezmi si taky deštník. Žádné dveře tak dlouho nevydrží.",
+      "Navíc dlouhý déšť. Běh od stříšky ke stříšce nebude stačit.",
+      "Vytrvalý déšť a tvoje čekání na něj nikdy nevyhrálo.",
+      "Taky několik hodin deště. Vezmi si deštník, který ti poleze na nervy.",
+      "Hodiny deště. Žádná stříška tak dlouho nevydrží."
+    ],
+    "drier": [
+      "Déšť skončí dřív než ty. Přestaň mu přizpůsobovat celý den.",
+      "Později se vyčasí. Nejdřív něco zrušíš a pak bude modro.",
+      "Později bude sucho. Tvoje dramatické komentáře mají konec.",
+      "Teď mokro, později konec. Pak bude kapat už jen tvoje nálada.",
+      "Myslíš, že bude pršet celý den. Nebude. Něco zase odvolej.",
+      "Déšť ustane ještě dnes. Nic neruš a přestaň kontrolovat okno."
+    ],
+    "drier_j": [
+      "A déšť později ustane. Přestaň odepisovat celý den.",
+      "Déšť poleví dřív než tvoje nálada.",
+      "Později se vyčasí, ať už jsi zrušil cokoli.",
+      "Navíc se vyčasí. Přestaň trucovat u okna.",
+      "Mokrá část skončí dřív než den. Vezmi zpět, co jsi zrušil.",
+      "Později déšť poleví. Tvoje ranní nálada to ještě neví.",
+      "Déšť přestane. Tvoje nálada může taky."
+    ],
+    "stays_wet": [
+      "Dnes žádné suché okno. Na přestávku, na kterou čekáš, nedojde.",
+      "Odteď až do konce bude pršet. Stát u okna není strategie.",
+      "Prší celý den. Budeš to kontrolovat a odpověď zůstane stejná.",
+      "Přestávka nebude. Celý den strávíš s deštěm.",
+      "Najdeš důvod vyrazit bez ochrany. Pořád bude pršet.",
+      "Dnes nic neuschne, ani plán, který předstíráš, že funguje."
+    ],
+    "stays_wet_j": [
+      "A prší pořád. Cokoli jsi plánoval, už je mokré.",
+      "Navíc nepoleví. Stejně vyrazíš a budeš čekat na přestávku.",
+      "Déšť nepřestane ani v hodině, na kterou spoléháš.",
+      "Taky bude pršet celý den. Zjistíš to při druhém pokusu.",
+      "Vytrvalý déšť. Naděje není nepromokavá.",
+      "A žádná pauza. Běh ke dveřím bude stejně v dešti.",
+      "Déšť celý den. Můžeš na přestávku zírat jak dlouho chceš."
+    ],
+    "snow_coming": [
+      "{WHENP} sníh. Vezmi boty s pořádným vzorkem, hladké tě už zradily.",
+      "{WHENP} rozhodnou boty. Tvoje mají přilnavost talíře.",
+      "{WHENP} přijde sníh. Deštník je ozdoba, vzorek podrážky ne.",
+      "Oblečeš se do zimy a zapomeneš na nohy. {WHENP} sníh, obuj boty.",
+      "{WHENP} začne sněžit. Boty, které máš teď, jsou nejspíš špatně.",
+      "{WHENP} bude sníh a kluzké chodníky. Vezmi nudné boty a důstojnost."
+    ],
+    "snow_coming_j": [
+      "A sníh. Vezmi boty s podrážkou, ne ty oblíbené.",
+      "Taky sníh. Deštník nepomůže, předstírání taky ne.",
+      "Navíc sníh. Vzorek na podrážce, pokud nechceš upadnout před lidmi.",
+      "Bude sníh, hladké podrážky nech doma.",
+      "Taky sníh. Nauč se přilnavost teď, nebo znovu natvrdo.",
+      "Navíc sníh a boty u dveří jsou špatně. Vezmi pořádné.",
+      "Sníh taky. Podrážka, nebo vyhraje chodník."
+    ],
+    "wet_again": [
+      "Déšť ustane, oslavíš to a {WHENP} začne znovu. Deštník bude tam, kde slavíš.",
+      "Chvíli bude sucho a deštník někde necháš. Déšť se {WHENP} vrátí.",
+      "Déšť si dá pauzu. Budeš to brát jako slib. {WHENP} se vrátí a překvapí tě."
+    ],
+    "wet_again_j": [
+      "Déšť si jen odpočine. Deštník během pauzy ztratíš.",
+      "Déšť se vrátí hned poté, co ho prohlásíš za skončený."
+    ]
+  }
+}
